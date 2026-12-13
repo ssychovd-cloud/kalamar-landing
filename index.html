@@ -113,6 +113,7 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 .reveal.in{opacity:1;transform:translateY(0) rotate(var(--r,0deg))}
 .reveal.d1{transition-delay:.12s}.reveal.d2{transition-delay:.24s}.reveal.d3{transition-delay:.36s}
 /* ---------- living page demo ---------- */
+.guar-notes>div{width:132px!important;font-size:21px!important}
 .stage{position:relative;margin-top:96px;container-type:inline-size}
 .sbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;margin-bottom:10px;min-height:30px}
 .sfile{display:flex;align-items:center;gap:6px;font-weight:500}
@@ -125,25 +126,25 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 .dcard small{display:block;color:#6b7782;font-weight:400;font-size:12px}
 .stage.up .dcard{animation:kDropIn 1.3s ease both}
 @keyframes kDropIn{0%{opacity:0;transform:translate(-50%,-190%) rotate(-8deg)}35%{opacity:1;transform:translate(-50%,-50%) rotate(-2deg)}70%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
-.book{position:relative;background:#fff;color:#22262b;border-radius:8px;box-shadow:0 30px 60px rgba(10,25,40,.22),0 2px 6px rgba(10,25,40,.12);overflow:hidden;font:400 clamp(11px,2.25cqw,15px)/1.4 Rubik,sans-serif;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
+.book{position:relative;background:#fff;color:#111;border-radius:10px;border:2px solid #111;box-shadow:0 30px 60px rgba(10,25,40,.22),0 2px 6px rgba(10,25,40,.12);overflow:hidden;font:400 clamp(11px,2.25cqw,15px)/1.4 Rubik,sans-serif;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
 .book.shown{opacity:1;transform:none}.book.shown.fade{opacity:0}
 .instant,.instant *{transition:none!important}
-.bk-h{display:flex;align-items:center;gap:2.4cqw;padding:0 3.6cqw;height:8.5cqw;min-height:34px;background:#2f9e8f;color:#fff}
-.bk-h b{font:600 1.5em/1 Literata,Georgia,serif}.bk-h span{font-size:1.05em}
-.bk-h em{margin-left:auto;font-style:normal;width:2.2em;height:2.2em;border-radius:50%;background:#fff;color:#2f9e8f;display:grid;place-items:center;font-weight:600}
+.bk-h{display:flex;align-items:center;gap:2.4cqw;padding:0 3.6cqw;height:8.5cqw;min-height:34px;background:#ffe14d;color:#111;border-bottom:2px solid #111}
+.bk-h b{font:900 1.45em/1 Rubik,sans-serif;letter-spacing:-.02em}.bk-h span{font-size:1.05em}
+.bk-h em{margin-left:auto;font-style:normal;width:2.2em;height:2.2em;border-radius:50%;background:#111;color:#ffe14d;display:grid;place-items:center;font-weight:700}
 .bk-b{padding:3cqw 3.6cqw 3.6cqw;display:flex;flex-direction:column;gap:3cqw}
 .bx{position:relative}
 .et{display:flex;align-items:center;gap:.6em;font-weight:500;margin-bottom:.6em}
-.et .n{width:1.5em;height:1.5em;border-radius:50%;background:#2f9e8f;color:#fff;display:grid;place-items:center;font-size:.85em;flex:none}
+.et .n{width:1.5em;height:1.5em;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-size:.85em;flex:none}
 .pp{margin-left:auto;font-size:.8em;font-weight:600;color:#1f3fb0;background:rgba(37,99,235,.09);border:1px solid rgba(37,99,235,.4);border-radius:20px;padding:0 .7em;opacity:0;transition:opacity .4s;white-space:nowrap}
 .live .pp{opacity:1}.pp.ok{background:#1f3fb0;color:#fff}
 .bump{animation:kBump .45s}@keyframes kBump{40%{transform:scale(1.3)}}
 .e1g{display:grid;grid-template-columns:1fr 1fr .85fr;gap:2cqw}
-.pnl{background:#fff6e6;border:2px solid #2c3036;border-radius:10px;padding:1.4cqw;display:flex;flex-direction:column;gap:1.6cqw;min-height:21cqw}
-.bub{background:#fff;border:1.5px solid #2c3036;border-radius:12px 12px 12px 3px;padding:.45em .6em;width:88%;line-height:1.7}
+.pnl{background:#ffe3ea;border:2px solid #111;border-radius:10px;padding:1.4cqw;display:flex;flex-direction:column;gap:1.6cqw;min-height:21cqw}
+.bub{background:#fff;border:1.5px solid #111;border-radius:12px 12px 12px 3px;padding:.45em .6em;width:88%;line-height:1.7}
 .bub.r{align-self:flex-end;border-radius:12px 12px 3px 12px}
-.bub i{display:block;font-style:normal;font-size:.78em;color:#7a6f63;line-height:1.2}
-.wbank{border:2px solid #2f9e8f;border-radius:10px;padding:1.4cqw}
+.bub i{display:block;font-style:normal;font-size:.78em;color:#6b6470;line-height:1.2}
+.wbank{background:#dcefff;border:2px solid #111;border-radius:10px;padding:1.4cqw;transform:rotate(-1deg)}
 .wbank p{margin:0 0 .5em;font-weight:600;font-size:.9em}
 .wchips{display:flex;flex-wrap:wrap;gap:.45em}
 .e23{display:grid;grid-template-columns:1fr 1fr;gap:4cqw}
@@ -176,7 +177,7 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 .live .bfld{background:rgba(37,99,235,.09);border-bottom:1.5px solid rgba(37,99,235,.45)}
 .bfld:focus{outline:none;border-bottom:2px solid #1f3fb0}
 .bink{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
-.veil{position:absolute;inset:0;background:rgba(214,214,206,.55);z-index:3;pointer-events:none}
+.veil{position:absolute;inset:0;background:rgba(225,222,210,.6);z-index:3;pointer-events:none}
 .scanning .veil{animation:kWipe 1.5s ease-in forwards}
 .live .veil,.live .sweep{display:none}
 @keyframes kWipe{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(100% 0 0 0)}}
@@ -197,8 +198,8 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 .done .bstamp{transform:rotate(-8deg) scale(1);opacity:1}
 .ssteps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .ssteps button{min-height:42px;padding:6px 14px;border-radius:22px;border:1.5px solid #dedbd0;background:transparent;color:#444b55;font-size:14px;display:flex;align-items:center;gap:8px;transition:.3s}
-.ssteps button[aria-current=step]{border-color:#1f3fb0;color:#111111;background:#fff}
-.ssteps b{font-family:Caveat,cursive;font-size:22px;line-height:1;color:#1f3fb0}
+.ssteps button[aria-current=step]{border-color:#111;color:#111;background:#ffe14d}
+.ssteps b{font-family:Caveat,cursive;font-size:22px;line-height:1;color:#111}
 .shint{font-size:14px;color:#444b55;margin:10px 0 0;min-height:22px}
 @container (max-width:540px){
  .e1g{grid-template-columns:1fr 1fr}.wbank{grid-column:1/-1}
