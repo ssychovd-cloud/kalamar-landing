@@ -42,10 +42,10 @@ h2.h2{margin:0;font-size: 42px; line-height: 1.05; font-weight: 900; letter-spac
 .nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px}
 .nav .btn{font-size:15px;padding:10px 18px}
 /* hero */
-.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:56px 0 72px}
-.hero-l{flex:1 1 400px;min-width:0}
-.hero-r{flex:1.45 1 520px;min-width:0;position:relative}
-h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spacing: -0.04em}
+.hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 0 72px}
+.hero-l{flex:1 1 440px;min-width:0}
+.hero-r{flex:1.3 1 520px;min-width:0;position:relative}
+h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spacing: -0.04em}
 .sub{margin:20px 0 0;font-size:19px;line-height:1.55;color:#444b55;max-width:540px}
 .zone{margin-top:28px;max-width:540px;border:2px dashed #111111;background:#ffffff;border-radius:18px;padding:22px 22px 24px;transition:background .2s,border-color .2s,transform .2s}
 .zone.over{border-color:#1f3fb0;background:#fff8c9;transform:scale(1.02)}
@@ -206,6 +206,21 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
  .e23{grid-template-columns:1fr}
  .pnl{min-height:0}
 }
+
+.hz{border:2px dashed transparent;background:transparent;padding:6px 0 0;margin-top:26px;border-radius:16px;transition:border-color .2s,background .2s,padding .2s}
+.hz.over{border-color:#1f3fb0;background:#fff8c9;padding:16px;transform:none}
+.hz-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.hz .btn{margin-top:0}
+.hz-note{display:inline-block;background:#fff27a;padding:10px 14px;font-family:Caveat,cursive;font-weight:700;font-size:23px;line-height:1;transform:rotate(-4deg);box-shadow:0 10px 18px rgba(60,50,10,.16)}
+.hz-sub{margin-top:14px;font-size:14px;color:#444b55}
+.bookwrap{position:relative}
+.stage{margin-top:70px!important}
+.ssteps{gap:6px 10px!important;align-items:center;color:#444b55;font-size:14px}
+.ssteps button{min-height:32px!important;padding:2px 6px!important;border:none!important;border-radius:4px!important;background:none!important;font-size:14px!important}
+.ssteps button[aria-current=step]{background:linear-gradient(transparent 55%,#ffe14d 55%,#ffe14d 92%,transparent 92%)!important;color:#111!important}
+.ssteps b{font-size:18px!important}
+.sbar{font-size:13px;margin:12px 0 0!important}
+.ssteps{margin-top:4px!important}
 /* how */
 .how-grid{display:flex;flex-wrap:wrap;gap:36px;margin-top:32px;align-items:center}
 .how-steps{flex:1 1 360px;display:flex;flex-direction:column;gap:12px}
@@ -337,7 +352,8 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
  .guar.guar-hand{font-size:20px!important}
  .guar-notes>div{width:auto!important;flex:1 1 30%;font-size:18px!important;padding:10px!important}
  .decor{display:none}
- .stage{margin-top:110px}
+ .stage{margin-top:96px!important}
+ .hz-row{gap:12px}.hz .btn{width:auto!important;flex:1 1 auto}.hz-note{font-size:20px;padding:8px 12px}
  .sbar{font-size:12px}.strack{width:56px}
  .ssteps button{font-size:13px;padding:5px 11px;min-height:38px}
  .m-hero{transform:scale(.72);transform-origin:bottom right;right:4px!important;left:auto!important;top:-122px!important}
@@ -396,31 +412,25 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 <!-- 1. HERO -->
 <section class="hero" id="top">
 <div class="hero-l">
-<div class="eyebrow" style="font-size: 15px; letter-spacing: 0.01em; color: #444b55; margin-bottom: 18px; max-width: 520px; line-height: 1.45">Сервіс для вчителів мов: сторінка підручника стає інтерактивним аркушем.</div>
+
 <h1 class="h1">Не передруковуйте <span style="background: linear-gradient(transparent 55%, #ffe14d 55%, #ffe14d 92%, transparent 92%); padding: 0 6px">вправи.</span> Оживіть <span style="background: linear-gradient(transparent 55%, #ffe14d 55%, #ffe14d 92%, transparent 92%); padding: 0 6px">сторінку.</span></h1>
-<p class="sub">Завантажте сторінку з підручника у PDF. Каламар знайде на ній вправи й поставить поля, галочки та стрілки саме туди, де учень писав би ручкою.</p>
-<div id="upload" class="zone" data-zone>
+<p class="sub">Сервіс для вчителів мов. Завантажте сторінку підручника у PDF, і Каламар поставить на ній поля, галочки та стрілки там, де учень писав би ручкою.</p>
+<div id="upload" class="zone hz" data-zone>
  <div class="z-idle">
-  <div class="zone-top">
-   <svg aria-hidden="true" class="bob" viewBox="0 0 36 42" width="38" height="44" style="flex:none"><path d="M4 2 H24 L34 12 V40 H4 Z" fill="#fff" stroke="#1f3fb0" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 2 V12 H34" fill="none" stroke="#1f3fb0" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 28 V15 M13.5 20.5 L19 15 L24.5 20.5" fill="none" stroke="#1f3fb0" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><text x="19" y="37" font-size="7.5" font-weight="700" font-family="Rubik, sans-serif" fill="#1f3fb0" text-anchor="middle">PDF</text></svg>
-   <div><div class="zone-t"><span class="t-desk">Перетягніть сюди PDF сторінки</span><span class="t-touch">Оберіть PDF однієї сторінки</span></div><div class="zone-s" data-zone-hint><span class="t-desk">або оберіть файл кнопкою нижче</span><span class="t-touch">Файл з телефона, хмари або пошти</span></div></div>
-  </div>
-  <label class="btn">Оживити першу сторінку безкоштовно<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label>
+  <div class="hz-row"><label class="btn">Оживити першу сторінку<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label><span class="hz-note" aria-hidden="true">Перша сторінка безкоштовно</span></div>
+  <div class="hz-sub" data-zone-hint><span class="t-desk">або перетягніть PDF сюди · готово за 1-2 хвилини</span><span class="t-touch">PDF з телефона, хмари або пошти · готово за 1-2 хвилини</span></div>
  </div>
  <div class="z-done" hidden>
   <div class="done-row" aria-live="polite"><span class="ok splash" aria-hidden="true">✓</span><div><div class="zone-t">Сторінку «<span data-fname></span>» прийнято</div><div class="zone-s">Далі створіть кабінет, і за 1-2 хвилини вона оживе.</div></div></div>
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px"><a class="btn" data-app href="#">Продовжити →</a><button class="linkbtn" type="button" data-clear>Інший файл</button></div>
  </div>
 </div>
-<div class="guar-notes" style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 22px"><div style="width: 150px; padding: 12px 14px; background: #fff27a; transform: rotate(-3deg); box-shadow: 0 12px 20px rgba(60,50,10,0.16); font-family: Caveat, cursive; font-weight: 600; font-size: 23px; line-height: 1.05">Перша сторінка безкоштовно</div><div style="width: 150px; padding: 12px 14px; background: #ffc2d1; transform: rotate(2deg); box-shadow: 0 12px 20px rgba(60,10,30,0.16); font-family: Caveat, cursive; font-weight: 600; font-size: 23px; line-height: 1.05">Готово за 1-2 хвилини</div><div style="width: 150px; padding: 12px 14px; background: #c9e8ff; transform: rotate(-1deg); box-shadow: 0 12px 20px rgba(10,40,60,0.16); font-family: Caveat, cursive; font-weight: 600; font-size: 23px; line-height: 1.05">Ноутбук або планшет</div></div>
 </div>
 <div class="hero-r" id="hero-demo">
-<div class="decor"><div aria-hidden="true" style="position: absolute; left: -10px; top: -38px; z-index: 2; font-family: Caveat, cursive; font-weight: 700; font-size: 28px; color: #1f3fb0; transform: rotate(-6deg)">спробуйте як учень ↓</div></div>
 <div class="stage" id="stage">
-<span class="m m-hero" style="left: 62%; top: -128px; z-index: 3"><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="104" height="124" style="transform: rotate(-10deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="sq-open"><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="111" r="8.5" fill="#111111"></circle><circle cx="122" cy="111" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="108" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="108" r="2.5" fill="#fff"></circle></g></g><g class="sq-happy" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"><path d="M68 112 C74 100 86 100 92 112"></path><path d="M108 112 C114 100 126 100 132 112"></path></g><g class="sq-happy" fill="#ff4f86"><circle cx="64" cy="124" r="6"></circle><circle cx="136" cy="124" r="6"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><path d="M168 200 C176 214 180 222 172 230 C164 238 152 230 158 218 C160 212 164 206 168 200 Z" fill="#1f3fb0"></path></svg></span>
-<div class="sbar"><span class="sfile"><svg width="14" height="17" viewBox="0 0 16 18" aria-hidden="true"><path d="M2 1h8l4 4v12H2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>lesson4.pdf</span><span class="sstat" data-status>Завантажуємо сторінку…</span><span class="sprog"><b aria-live="polite" data-done>Виконано 0 з 9</b><span class="strack"><i data-trk></i></span></span></div>
+
 <div class="dcard" aria-hidden="true"><svg width="28" height="34" viewBox="0 0 30 36"><path d="M3 2h16l8 8v24H3z" fill="#fff" stroke="#1f3fb0" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 2v8h8" fill="none" stroke="#1f3fb0" stroke-width="2.4"/><text x="15" y="29" font-size="7" font-weight="700" fill="#1f3fb0" text-anchor="middle" font-family="sans-serif">PDF</text></svg><span>lesson4.pdf<small>1 сторінка підручника</small></span></div>
-<div class="book" id="book" role="group" aria-label="Приклад: сторінка підручника стає інтерактивною. Торкніться сторінки, щоб спробувати самому.">
+<div class="bookwrap"><svg aria-hidden="true" viewBox="0 0 200 130" width="120" height="78" style="position: absolute; right: 48px; top: -78px; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22))"><defs><clipPath id="s12hc"><rect x="-20" y="-20" width="240" height="150"></rect></clipPath></defs><g clip-path="url(#s12hc)"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"></path><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="sq-open"><g class="blink" style="transform-origin: 100px 104px"><ellipse cx="80" cy="104" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="104" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="109" r="8.5" fill="#111111"></circle><circle cx="122" cy="109" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="106" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="106" r="2.5" fill="#fff"></circle></g></g><g class="sq-happy" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"><path d="M68 108 C74 96 86 96 92 108"></path><path d="M108 108 C114 96 126 96 132 108"></path></g><g class="sq-happy" fill="#ff4f86"><circle cx="64" cy="120" r="6"></circle><circle cx="136" cy="120" r="6"></circle></g></g></svg><svg aria-hidden="true" viewBox="0 0 200 40" width="120" height="24" style="position: absolute; right: 48px; top: -3px; pointer-events: none; z-index: 2; overflow: visible"><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g></svg><div class="book" id="book" role="group" aria-label="Приклад: сторінка підручника стає інтерактивною. Торкніться сторінки, щоб спробувати самому.">
 <div class="bk-h"><b>Lesson 4</b><span>Meeting people</span><em>18</em></div>
 <div class="bk-b">
 <div class="bx" id="e1"><div class="rg"><span>перетягнути · 2</span></div>
@@ -454,12 +464,12 @@ h1.h1{margin:0;font-size: 58px; line-height: 1.02; font-weight: 900; letter-spac
 <div class="bcur" data-cur aria-hidden="true"><svg viewBox="0 0 14 19" width="18"><path d="M1 1v14l3.8-3.4 2.9 6.4 2.6-1.1-2.8-6.3H13z" fill="#e8467c" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Учень</span></div>
 <div class="bstamp" aria-hidden="true">Молодець! 9 з 9</div>
 </div>
-<div class="ssteps" data-steps>
-<button type="button" data-t="0" aria-current="step"><b>1</b>Завантажили сторінку</button>
-<button type="button" data-t="1.4"><b>2</b>Каламар знайшов вправи</button>
-<button type="button" data-t="3.3"><b>3</b>Учень працює просто на ній</button>
 </div>
-<p class="shint" data-hint>Торкніться сторінки, щоб спробувати самому.</p>
+<div class="sbar"><span class="sstat" data-status>Завантажуємо сторінку…</span><span class="sprog"><b aria-live="polite" data-done>Виконано 0 з 9</b><span class="strack"><i data-trk></i></span></span></div>
+<div class="ssteps" data-steps>
+<button type="button" data-t="0" aria-current="step"><b>1</b>Завантажили</button><span aria-hidden="true">·</span><button type="button" data-t="1.4"><b>2</b>Знайшли вправи</button><span aria-hidden="true">·</span><button type="button" data-t="3.3"><b>3</b>Учень працює</button>
+</div>
+<p class="shint vh" data-hint>Торкніться сторінки, щоб спробувати самому.</p>
 </div>
 <div class="after"><a href="#upload" class="hand" style="font-size:30px;text-decoration:none">А тепер вашу сторінку ↑</a></div>
 </div>
