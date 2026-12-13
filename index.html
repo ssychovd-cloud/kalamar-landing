@@ -44,6 +44,7 @@ h2.h2{margin:0;font-size: 42px; line-height: 1.05; font-weight: 900; letter-spac
 /* hero */
 .hero{display:flex;flex-wrap:wrap;gap:48px;align-items:center;padding:48px 0 72px}
 .hero-l{flex:1 1 440px;min-width:0}
+#hero-demo{scroll-margin-top:24px}
 .hero-r{flex:1.3 1 520px;min-width:0;position:relative}
 h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spacing: -0.04em}
 .sub{margin:20px 0 0;font-size:19px;line-height:1.55;color:#444b55;max-width:540px}
@@ -122,9 +123,9 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 .sprog b{font-weight:500;color:#1f3fb0}
 .strack{width:80px;height:6px;border-radius:3px;background:rgba(0,0,0,.12);overflow:hidden}
 .strack i{display:block;height:100%;width:0;background:#1f3fb0;transition:width .4s}
-.dcard{position:absolute;left:50%;top:46%;z-index:8;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;background:#fff;color:#1b2832;box-shadow:0 18px 40px rgba(20,30,40,.25);font-weight:500;opacity:0;transform:translate(-50%,-50%);pointer-events:none;font-size:15px}
-.dcard small{display:block;color:#6b7782;font-weight:400;font-size:12px}
-.stage.up .dcard{animation:kDropIn 1.3s ease both}
+.pdfdrop{position:absolute;left:50%;top:46%;z-index:8;display:flex;align-items:center;gap:10px;padding:14px 18px;border-radius:12px;background:#fff;color:#1b2832;box-shadow:0 18px 40px rgba(20,30,40,.25);font-weight:500;opacity:0;transform:translate(-50%,-50%);pointer-events:none;font-size:15px}
+.pdfdrop small{display:block;color:#6b7782;font-weight:400;font-size:12px}
+.stage.up .pdfdrop{animation:kDropIn 1.3s ease both}
 @keyframes kDropIn{0%{opacity:0;transform:translate(-50%,-190%) rotate(-8deg)}35%{opacity:1;transform:translate(-50%,-50%) rotate(-2deg)}70%{opacity:1;transform:translate(-50%,-50%)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.4)}}
 .book{position:relative;background:#fff;color:#111;border-radius:10px;border:2px solid #111;box-shadow:0 30px 60px rgba(10,25,40,.22),0 2px 6px rgba(10,25,40,.12);overflow:hidden;font:400 clamp(11px,2.25cqw,15px)/1.4 Rubik,sans-serif;opacity:0;transform:scale(.96);transition:opacity .6s,transform .6s}
 .book.shown{opacity:1;transform:none}.book.shown.fade{opacity:0}
@@ -287,7 +288,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 .wl input.hint{animation:kPulse 1.6s infinite}
 .note{font-family:Caveat,cursive;font-size:30px;color:#1f3fb0;line-height:1.1}
 /* details */
-.dgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
 .dcard{padding:22px}
 .dbox{position:relative;height:110px;background:#fff;border-radius:8px;color:#1b2430;font-family:Rubik,sans-serif;overflow:hidden;font-size:14px}
 .dcard .t{font-weight:500;font-size:18px;margin-top:14px}
@@ -391,7 +392,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 }
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .stage.up .dcard,.scanning .veil,.scanning .sweep,.found .rg,.chip.hint,.gap.hint,.mi.hint,.wl input.hint,.flip,.splash,.bob,.blink,.a-sq,.a-lock,.a-lockico,.a-fly,.a-strike,.a-show,.a-bar,.a-num,.a-page,.a-focus,.a-dev,.a-stamp,.a-soft,.hero-done .stamp,.hero-done .after{animation:none!important}
+ .stage.up .pdfdrop,.scanning .veil,.scanning .sweep,.found .rg,.chip.hint,.gap.hint,.mi.hint,.wl input.hint,.flip,.splash,.bob,.blink,.a-sq,.a-lock,.a-lockico,.a-fly,.a-strike,.a-show,.a-bar,.a-num,.a-page,.a-focus,.a-dev,.a-stamp,.a-soft,.hero-done .stamp,.hero-done .after{animation:none!important}
  .reveal{opacity:1;transform:rotate(var(--r,0deg));transition:none}
  .how.auto .pg,.how.auto .scan,.how.auto .hl,.how.auto .ctl,.how.auto .fill,.how.auto .st{animation:none!important}
  .how.auto .ctl,.how.auto .fill{opacity:1}
@@ -405,7 +406,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 <div class="wrap">
 <header class="hdr">
 <span style="font-weight: 900; font-size: 26px; letter-spacing: -0.02em">kalamar<span style="color: #1f3fb0">.</span></span>
-<nav class="nav" aria-label="Головне меню"><a href="#how">Як це працює</a><a href="#types">Вправи</a><a href="#faq">Питання</a><a class="btn" href="#upload">Оживити сторінку</a></nav>
+<nav class="nav" aria-label="Головне меню"><a href="#hero-demo">Як це працює</a><a href="#types">Вправи</a><a href="#faq">Питання</a><a class="btn" href="#upload">Оживити сторінку</a></nav>
 </header>
 
 <main>
@@ -429,7 +430,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 <div class="hero-r" id="hero-demo">
 <div class="stage" id="stage">
 
-<div class="dcard" aria-hidden="true"><svg width="28" height="34" viewBox="0 0 30 36"><path d="M3 2h16l8 8v24H3z" fill="#fff" stroke="#1f3fb0" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 2v8h8" fill="none" stroke="#1f3fb0" stroke-width="2.4"/><text x="15" y="29" font-size="7" font-weight="700" fill="#1f3fb0" text-anchor="middle" font-family="sans-serif">PDF</text></svg><span>lesson4.pdf<small>1 сторінка підручника</small></span></div>
+<div class="pdfdrop" aria-hidden="true"><svg width="28" height="34" viewBox="0 0 30 36"><path d="M3 2h16l8 8v24H3z" fill="#fff" stroke="#1f3fb0" stroke-width="2.4" stroke-linejoin="round"/><path d="M19 2v8h8" fill="none" stroke="#1f3fb0" stroke-width="2.4"/><text x="15" y="29" font-size="7" font-weight="700" fill="#1f3fb0" text-anchor="middle" font-family="sans-serif">PDF</text></svg><span>lesson4.pdf<small>1 сторінка підручника</small></span></div>
 <div class="bookwrap"><svg aria-hidden="true" viewBox="0 0 200 130" width="120" height="78" style="position: absolute; right: 48px; top: -78px; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22))"><defs><clipPath id="s12hc"><rect x="-20" y="-20" width="240" height="150"></rect></clipPath></defs><g clip-path="url(#s12hc)"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"></path><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="sq-open"><g class="blink" style="transform-origin: 100px 104px"><ellipse cx="80" cy="104" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="104" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="109" r="8.5" fill="#111111"></circle><circle cx="122" cy="109" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="106" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="106" r="2.5" fill="#fff"></circle></g></g><g class="sq-happy" fill="none" stroke="#111111" stroke-width="5" stroke-linecap="round"><path d="M68 108 C74 96 86 96 92 108"></path><path d="M108 108 C114 96 126 96 132 108"></path></g><g class="sq-happy" fill="#ff4f86"><circle cx="64" cy="120" r="6"></circle><circle cx="136" cy="120" r="6"></circle></g></g></svg><svg aria-hidden="true" viewBox="0 0 200 40" width="120" height="24" style="position: absolute; right: 48px; top: -3px; pointer-events: none; z-index: 2; overflow: visible"><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M66 0 C66 20 52 30 40 22"></path><path d="M134 0 C134 20 148 30 160 22"></path></g></svg><div class="book" id="book" role="group" aria-label="Приклад: сторінка підручника стає інтерактивною. Торкніться сторінки, щоб спробувати самому.">
 <div class="bk-h"><b>Lesson 4</b><span>Meeting people</span><em>18</em></div>
 <div class="bk-b">
@@ -475,37 +476,16 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 </div>
 </section>
 
-<!-- 2. HOW -->
-<section id="how" class="how auto">
-<h2 class="h2">Три кроки. Жодного передруку.</h2>
-<div class="how-grid">
-<div class="how-steps">
-<button type="button" class="st st1" data-step="1"><span class="n">1</span><span class="t">Завантажте сторінку</span><span class="d">Одна сторінка вашого підручника у PDF. Та сама, з якою ви працюєте на уроці.</span></button>
-<button type="button" class="st st2" data-step="2"><span class="n">2</span><span class="t">Каламар знаходить вправи</span><span class="d">Пропуски, таблиці «так / ні», групи слів, стрілки, рядки для письма. За 1-2 хвилини.</span></button>
-<button type="button" class="st st3" data-step="3"><span class="n">3</span><span class="t">Учні працюють просто на ній</span><span class="d">Перетягують слова, ставлять галочки, пишуть і з'єднують. Як ручкою на папері, тільки на екрані.</span></button>
-<div class="howbar"><a class="btn" href="#upload">Оживити першу сторінку безкоштовно</a><button type="button" class="play" data-play>▶ Показати</button></div>
-</div>
-<div class="how-page">
-<div class="paper pg" aria-label="Приклад сторінки підручника">
-<div class="scan" aria-hidden="true"><span class="m " style="right: 16px; top: -4px"><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="46" height="55" style="transform: rotate(180deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="114" r="8.5" fill="#111111"></circle><circle cx="122" cy="114" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="111" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="111" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path></svg></span></div>
-<div style="font-size:12px;color:#8a929c;letter-spacing:.06em">UNIT 2 · AT SCHOOL · 18</div>
-<div style="position:relative;margin-top:12px"><span class="hl" aria-hidden="true"></span><b style="font-weight:500">1</b> Complete.<br>I <span class="ln"><span class="ctl"></span><span class="fill">am</span></span> a student. &nbsp;We <span class="ln"><span class="ctl"></span></span> in class 5.</div>
-<div style="position:relative;margin-top:20px"><span class="hl" aria-hidden="true"></span><b style="font-weight:500">2</b> True or false?<br>Tom is ten. <span style="float:right"><span style="position:relative;padding:0 6px">T<span class="ctl" style="position:absolute;inset:-3px -1px;border:2.5px solid #1f3fb0;border-radius:50%"></span></span> &nbsp; F</span></div>
-<div style="position:relative;margin-top:20px"><span class="hl" aria-hidden="true"></span><b style="font-weight:500">3</b> Match.<div style="display:flex;justify-content:space-between;position:relative;margin-top:4px"><span>teacher<br>pencil</span><svg class="ctl" viewBox="0 0 100 50" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:24%;width:52%;top:6px;height:46px"><path d="M2 10 C50 10 50 38 98 38" fill="none" stroke="#1f3fb0" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg><span style="text-align:right">a 🖍<br>b 👩‍🏫</span></div></div>
-</div>
-</div>
-</div>
-</section>
+
 
 <!-- 3. PAIN -->
 <section>
 <h2 class="h2">Знайомо?</h2>
 <div class="cards3">
-<div class="surface pain reveal"><div class="when">неділя, 23:40</div><p>Ви досі передруковуєте вправу з підручника в Google Form.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> сторінка стає вправою за 1-2 хвилини. Без жодного передруку.</span></div></div>
+<div class="surface pain reveal"><div class="when">неділя, 23:40</div><p>Ви досі передруковуєте вправу з підручника в Google Form.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> сторінка підручника стає вправою сама, без жодного передруку.</span></div></div>
 <div class="surface pain reveal d1"><div class="when">понеділок, 8:30</div><p>Половина класу забула зошит. Друга половина - ксерокопію.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> учні працюють просто на екрані, без зошита й без ксерокопій.</span></div></div>
 <div class="surface pain reveal d2"><div class="when">середа, онлайн</div><p>Урок у Zoom, а вправа є тільки на папері.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> та сама сторінка підходить і для класу, і для онлайн-уроку.</span></div></div>
 </div>
-<p class="reveal" style="margin:26px 0 0;font-size:20px;line-height:1.5;max-width:760px">Каламар бере сторінку, яку ви вже використовуєте, і робить її інтерактивною. <span class="muted">Без передруку і без нових матеріалів.</span></p>
 </section>
 
 <!-- 4. TYPES -->
@@ -521,7 +501,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 </div>
 <div class="types-grid">
 <div class="types-main"><div class="paper tp flip" id="tp" role="tabpanel" data-tp></div></div>
-<div class="types-side"><div class="note" data-tnote></div><p class="muted" style="margin:10px 0 0;line-height:1.55" data-ttext></p><p class="muted" style="margin:14px 0 0;line-height:1.55;font-size:14px">Використаний варіант у банку слів закреслюється, як закреслив би учень ручкою.</p></div>
+<div class="types-side"><div class="note" data-tnote></div><p class="muted" style="margin:10px 0 0;line-height:1.55" data-ttext></p></div>
 </div>
 </section>
 
@@ -530,9 +510,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 <h2 class="h2">Дрібниці, які вчителі помічають одразу</h2>
 <div class="dgrid">
 <div class="surface dcard reveal"><div class="dbox" style="padding:16px"><div style="color:#8a929c">0 &nbsp;I <span class="hand" style="font-size:22px">am</span> Ann. <span class="a-lockico" style="display:inline-block">🔒</span></div><div style="margin-top:10px">1 &nbsp;She <span style="display:inline-block;width:50px;height:18px;border:2px dashed #1f3fb0;border-radius:6px;vertical-align:middle"></span> Kate.</div><span class="a-lock" aria-hidden="true" style="position:absolute;left:40px;top:10px;font-size:20px">👆</span></div><div class="t">Зразок не зачепити</div><div class="d">Якщо перший пункт у книзі вже заповнений як приклад, він таким і залишиться.</div></div>
-<div class="surface dcard reveal d1"><div class="dbox" style="padding:16px"><div>We <span style="display:inline-block;width:52px;height:20px;border-bottom:2px solid #1f3fb0;vertical-align:middle;position:relative"><span class="a-show hand" style="position:absolute;left:8px;top:-10px;font-size:22px;color:#1f3fb0">are</span></span> friends.</div><div style="display:flex;gap:8px;margin-top:22px"><span style="padding:4px 10px;border:1.5px solid #1f3fb0;border-radius:8px;color:#1f3fb0">is</span><span style="position:relative;padding:4px 10px;border:1.5px solid #c3c9d1;border-radius:8px;color:#8a929c">are<span class="a-strike" style="position:absolute;left:4px;top:50%;height:2px;background:#8a929c"></span></span><span style="padding:4px 10px;border:1.5px solid #1f3fb0;border-radius:8px;color:#1f3fb0">am</span></div><span class="a-fly" aria-hidden="true" style="position:absolute;left:66px;top:64px;padding:4px 10px;background:#1f3fb0;color:#fff;border-radius:8px;font-size:14px">are</span></div><div class="t">Закреслені слова</div><div class="d">Використане слово в банку слів закреслюється.</div></div>
-<div class="surface dcard reveal d2"><div class="dbox" style="padding:22px 18px;font-size:15px"><div style="display:flex;align-items:baseline;gap:6px">Виконано <span style="display:inline-block;height:1.2em;overflow:hidden;vertical-align:bottom;color:#1f3fb0;font-weight:500"><span class="a-num" style="display:flex;flex-direction:column;line-height:1.2em"><span>1</span><span>2</span><span>3</span></span></span> з 7</div><div style="height:8px;border-radius:4px;background:#e6e9ef;margin-top:14px"><div class="a-bar" style="height:8px;border-radius:4px;background:#1f3fb0;width:43%"></div></div></div><div class="t">Видно прогрес</div><div class="d">«Виконано 3 з 7» на кожній сторінці.</div></div>
-<div class="surface dcard reveal"><div class="dbox" style="display:flex;align-items:center;justify-content:center;perspective:600px"><div style="position:relative;width:70px;height:86px"><div style="position:absolute;inset:0;background:#eef2fb;border:1.5px solid #c9d2e3;border-radius:3px"></div><div class="a-page" style="position:absolute;inset:0;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;display:flex;flex-direction:column;gap:6px;padding:10px 8px"><span style="height:4px;background:#d6dbe3"></span><span style="height:4px;background:#d6dbe3;width:70%"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px"></span></div></div><div style="width:70px;height:86px;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;margin-left:2px"></div></div><div class="t">Уся книга поруч</div><div class="d">Уся оброблена книга лишається у вашому кабінеті. Гортайте її сторінка за сторінкою.</div></div>
+<div class="surface dcard reveal"><div class="dbox" style="display:flex;align-items:center;justify-content:center;perspective:600px"><div style="position:relative;width:70px;height:86px"><div style="position:absolute;inset:0;background:#eef2fb;border:1.5px solid #c9d2e3;border-radius:3px"></div><div class="a-page" style="position:absolute;inset:0;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;display:flex;flex-direction:column;gap:6px;padding:10px 8px"><span style="height:4px;background:#d6dbe3"></span><span style="height:4px;background:#d6dbe3;width:70%"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px"></span></div></div><div style="width:70px;height:86px;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;margin-left:2px"></div></div><div class="t">Уся книга поруч</div><div class="d">Оброблена книга лишається у вашому кабінеті: гортайте її сторінка за сторінкою.</div></div>
 <div class="surface dcard reveal d1"><div class="dbox" style="padding:20px 18px"><div style="position:relative;display:flex;justify-content:space-between"><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">am</span><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">is</span><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">are</span><span class="a-focus" aria-hidden="true" style="position:absolute;top:-4px;width:32%;height:calc(100% + 8px);margin-left:-1%;border:3px solid #1f3fb0;border-radius:10px"></span></div><div style="margin-top:14px;font-size:13px;color:#6b7480"><span style="border:1.5px solid #c3c9d1;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-size:12px">Tab</span> &nbsp;<span style="border:1.5px solid #c3c9d1;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-size:12px">Enter</span></div></div><div class="t">Можна без мишки</div><div class="d">Оберіть слово, потім пропуск. Усе працює з клавіатури.</div></div>
 <div class="surface dcard reveal d2"><div class="dbox" style="display:flex;align-items:center;justify-content:center"><div class="a-dev" style="width:150px;height:96px;border:5px solid #1b2430;border-radius:6px;display:flex;flex-direction:column;gap:5px;padding:8px;background:#fff"><span style="height:4px;background:#d6dbe3"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px;width:60%"></span><span style="height:4px;background:#d6dbe3;width:80%"></span></div></div><div class="t">Ноутбук або планшет</div><div class="d">Працює в браузері на ноутбуці або планшеті.</div></div>
 </div>
@@ -544,7 +522,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 <div class="split">
 <div class="reveal">
 <h2 class="h2">Каламар не вигадує відповідей</h2>
-<p style="margin:18px 0 0;font-size:18px;line-height:1.6;max-width:560px" class="muted">Він перевіряє лише те, що видно на самій сторінці. Вправи на аудіювання лишаються інтерактивними, але без перевірки: відповіді там в аудіо, а не на папері. Розпізнавання автоматичне, тож іноді може помилитися, і ви завжди можете це перевірити.</p>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.6;max-width:560px" class="muted">Він перевіряє лише те, що видно на самій сторінці. Вправи на аудіювання лишаються інтерактивними, але без перевірки: відповіді там в аудіо, а не на папері.</p>
 </div>
 <div>
 <div class="paper honest-paper reveal d1" style="position:relative;max-width:460px;margin:0 auto;padding:24px 26px;font-size:15px">
@@ -556,24 +534,14 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 </div>
 </section>
 
-<!-- 7. TEACHERS -->
-<section>
-<h2 class="h2">Ваш підручник, лише живий</h2>
-<div class="tgrid">
-<div class="surface tcard reveal" style="--r:-2deg"><div class="t">Нічого не передруковуєте</div><div class="d">Сторінка стає вправою сама.</div></div>
-<div class="surface tcard reveal d1" style="--r:1.5deg"><div class="t">Той самий підручник</div><div class="d">Не треба шукати нові матеріали.</div></div>
-<div class="surface tcard reveal d2" style="--r:-1deg"><div class="t">Домашка і онлайн-уроки</div><div class="d">Одна сторінка підходить для обох.</div></div>
-<div class="surface tcard reveal d3" style="--r:2deg"><div class="t">EN · PL · FR · ES</div><div class="d">Англійська, польська, французька, іспанська. Підручники для початківців.</div></div>
-</div>
-</section>
+
 
 <!-- 8. FAQ -->
 <section id="faq">
 <h2 class="h2">Питання</h2>
 <div class="faq">
 <details class="surface"><summary>Які підручники підходять?</summary><p>Друковані підручники у PDF з чіткими вправами. Найкраще працює з курсами для початківців.</p></details>
-<details class="surface"><summary>Каламар перевіряє відповіді?</summary><p>Лише те, що видно на сторінці. Аудіювання лишається без перевірки.</p></details>
-<details class="surface"><summary>Як Каламар знаходить вправи?</summary><p>Розпізнавання робить модель штучного інтелекту. Вона може помилитися, тому ви бачите результат і можете його перевірити.</p></details>
+<details class="surface"><summary>Як Каламар знаходить вправи?</summary><p>Розпізнавання робить модель штучного інтелекту. Вона може помилитися, тому перегляньте сторінку перед уроком: ви бачите все, що знайшов Каламар.</p></details>
 <details class="surface"><summary>Де зберігаються мої сторінки?</summary><p>У вашому кабінеті, тільки для вас. Ми не надаємо й не поширюємо підручники.</p></details>
 <details class="surface"><summary>Скільки це коштує?</summary><p>Перша сторінка безкоштовно. Тарифи ви побачите одразу після неї.</p></details>
 <details class="surface"><summary>Які мови?</summary><p>Англійська, польська, французька, іспанська.</p></details>
@@ -586,10 +554,10 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.04; font-weight: 900; letter-spac
 <span class="m-final"><svg aria-hidden="true" class="a-sq" viewBox="0 0 200 240" width="140" height="168" style="; filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="114" r="8.5" fill="#111111"></circle><circle cx="122" cy="114" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="111" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="111" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><g transform="rotate(35 168 60)"><rect x="160" y="10" width="16" height="62" rx="4" fill="#ffd43b" stroke="#111111" stroke-width="3"></rect><path d="M160 72 L168 92 L176 72 Z" fill="#f4e2c4" stroke="#111111" stroke-width="3" stroke-linejoin="round"></path><path d="M165.5 85 L168 92 L170.5 85 Z" fill="#1f3fb0"></path></g></svg></span>
 <h2 class="h2" style="max-width:760px">Перша сторінка - за наш рахунок.</h2>
 <p class="muted" style="margin:16px 0 0;max-width:560px;font-size:19px;line-height:1.5">Візьміть сторінку, яку задаєте на наступний урок, і подивіться, як вона оживе.</p>
-<div class="zone" data-zone>
+<div class="zone hz" data-zone>
  <div class="z-idle">
-  <div class="zone-t"><span class="t-desk">Перетягніть сюди PDF сторінки</span><span class="t-touch">Оберіть PDF однієї сторінки</span></div>
-  <label class="btn">Оживити першу сторінку безкоштовно<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label>
+  <div class="hz-row"><label class="btn">Оживити першу сторінку<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label><span class="hz-note" aria-hidden="true">Перша сторінка безкоштовно</span></div>
+  <div class="hz-sub"><span class="t-desk">або перетягніть PDF сюди</span><span class="t-touch">PDF з телефона, хмари або пошти</span></div>
  </div>
  <div class="z-done" hidden>
   <div class="zone-t">Сторінку «<span data-fname></span>» прийнято</div>
@@ -830,21 +798,13 @@ const APP_URL = '#start';
   if (reduce) { mode = 'static'; seek(3.4); stage.classList.remove('crowd'); hintEl.textContent = 'Анімацію вимкнено. Спробуйте сторінку самі.'; }
   requestAnimationFrame(frame);
 
-  /* ---------- how it works ---------- */
-  const how = $('#how');
-  $$('[data-step]', how).forEach((b) => b.addEventListener('click', () => { how.className = 'how m' + b.dataset.step; }));
-  $('[data-play]', how).addEventListener('click', () => {
-    if (!reduce) { how.className = 'how auto'; return; }
-    let s = 1; how.className = 'how m1'; const t = setInterval(() => { s++; if (s > 3) { clearInterval(t); return; } how.className = 'how m' + s; }, 1600);
-  });
-
   /* ---------- five exercise types ---------- */
   const TABS = {
-    drag: { note: 'Перетягнути', text: 'Учень перетягує репліку з банку слів у бульбашку коміксу. Можна й торкнутися: спершу фрази, потім бульбашки.' },
-    sort: { note: 'Сортувати', text: 'Учень розкладає слова по колонках: перетягніть слово або торкніться його, а потім колонки.' },
-    choose: { note: 'Обрати', text: 'Учень ставить галочку, обводить, підкреслює або закреслює, як у книзі.' },
-    write: { note: 'Вписати', text: 'Учень пише відповідь на пунктирних рядках, текст виглядає як від руки. Зразок у першому рядку не змінюється.' },
-    connect: { note: "З'єднати", text: 'Учень проводить стрілку: торкніться слова ліворуч, потім малюнка праворуч.' },
+    drag: { note: 'Спробуйте: перетягніть репліку', text: 'Учень переносить слово чи фразу з банку в пропуск. Використаний варіант у банку закреслюється, як ручкою.' },
+    sort: { note: 'Спробуйте: розкладіть слова', text: 'Учень розносить слова по колонках. Можна перетягнути або торкнутися слова, а потім колонки.' },
+    choose: { note: 'Спробуйте: поставте галочки', text: 'Учень позначає відповідь так, як вимагає вправа: галочкою, кружечком, підкресленням чи хрестиком.' },
+    write: { note: 'Спробуйте: напишіть від руки', text: 'Учень пише на пунктирних рядках, і текст виглядає як від руки. Зразок у першому рядку не змінюється.' },
+    connect: { note: "Спробуйте: з'єднайте стрілкою", text: 'Учень проводить стрілку від слова до відповіді чи малюнка.' },
   };
   const T = { tab: 'drag', dSel: null, d: {}, sSel: null, s: {}, vf: {}, fr1: '', fr2: '' };
   const D_OK = { b1: 'Good morning!', b3: 'Nice to meet you!', b4: 'See you later!' };
