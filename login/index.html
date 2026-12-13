@@ -1,0 +1,88 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Реєстрація і вхід - Kalamar</title><meta name="description" content="Створіть кабінет Kalamar. Перша книга безкоштовно."><meta name="robots" content="noindex"><meta name="theme-color" content="#fafaf7"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦑%3C/text%3E%3C/svg%3E"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;900&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet"><style>
+*{box-sizing:border-box}body{margin:0;background:#fafaf7;color:#111;font-family:Rubik, sans-serif}
+a{color:inherit}a:hover{opacity:.85}:focus-visible{outline:3px solid #1f3fb0;outline-offset:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:24px 24px 0}
+.hdr{display:flex;gap:16px;justify-content:space-between;align-items:center}
+.nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#111;color:#fff;text-decoration:none;font:500 16px/1.2 Rubik, sans-serif;padding:15px 22px;border-radius:12px;border:2px solid #111;cursor:pointer}
+.btn.ghost{background:transparent;color:#111}
+.nav .btn{font-size:15px;padding:10px 18px}
+.mark{background:linear-gradient(transparent 60%,#ffe14d 60%,#ffe14d 92%,transparent 92%);padding:0 4px}
+.todo{background:#ffe14d;padding:0 4px;border-radius:3px;font-weight:500}
+.foot{border-top:1px solid #e3e1d8;margin-top:72px;padding:28px 0 36px;display:flex;flex-wrap:wrap;gap:14px 36px;justify-content:space-between;font-size:14px;color:#444b55}
+.foot nav{display:flex;gap:18px;flex-wrap:wrap}
+@media (max-width:680px){.wrap{padding:14px 18px 0}.nav a:not(.btn){display:none}}
+
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;align-items:stretch}
+.card{background:#fff;border:2px solid #111;border-radius:18px;padding:30px 30px 26px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#f1efe6;border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{border:none;background:none;padding:11px 8px;border-radius:9px;font:500 15px Rubik,sans-serif;cursor:pointer;color:#444b55}
+.tabs button[aria-selected=true]{background:#111;color:#fff}
+h1{margin:0 0 6px;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.sub{margin:0 0 22px;color:#444b55;line-height:1.5}
+label.f{display:block;font-size:14px;font-weight:500;margin-top:14px}
+label.f input{display:block;width:100%;margin-top:6px;padding:13px 14px;border:2px solid #d9d6cb;border-radius:10px;font:16px Rubik,sans-serif;background:#fff}
+label.f input:focus{outline:none;border-color:#111}
+.err{color:#c92a2a;font-size:13px;margin-top:5px;min-height:0}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:16px;font-size:14px;line-height:1.45;color:#444b55}
+.chk input{width:18px;height:18px;margin-top:1px;accent-color:#111;flex:none}
+.card .btn{width:100%;margin-top:20px}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:14px}
+.side{position:relative;background:#fff8c9;border:2px solid #111;border-radius:18px;padding:34px 30px;display:flex;flex-direction:column;justify-content:center}
+.side h2{margin:0;font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.side ul{list-style:none;padding:0;margin:22px 0 0;display:flex;flex-direction:column;gap:12px}
+.side li{display:flex;gap:10px;font-size:17px;line-height:1.4}
+.side li::before{content:"✓";font:700 24px/1 Caveat,cursive;color:#1f3fb0}
+.side .sq{position:absolute;right:18px;bottom:-34px}
+.hide{display:none}
+@media (max-width:820px){.auth{grid-template-columns:1fr;gap:22px;margin-top:28px}.side{padding:26px 22px 40px}.side h2{font-size:26px}.side .sq{transform:scale(.65);transform-origin:bottom right;right:8px;bottom:-24px}.card{padding:24px 20px}}
+</style></head><body><div class="wrap"><header class="hdr"><a href="../" style="text-decoration:none" aria-label="Kalamar, на головну"><span style="font-weight: 900; font-size: 26px; letter-spacing: -0.02em">kalamar<span style="color: #1f3fb0">.</span></span></a><nav class="nav" aria-label="Головне меню"><a href="../#hero-demo">Як це працює</a><a href="../#types">Вправи</a><a href="../pricing/">Тарифи</a><a class="btn" data-app href="#">Оживити книгу</a></nav></header><main>
+<div class="auth">
+<section class="card" aria-labelledby="t">
+<div class="tabs" role="tablist" aria-label="Реєстрація або вхід">
+<button type="button" role="tab" id="tab-reg" aria-selected="true" aria-controls="form">Реєстрація</button>
+<button type="button" role="tab" id="tab-in" aria-selected="false" aria-controls="form">Вхід</button>
+</div>
+<h1 id="t" data-title>Створіть кабінет</h1>
+<p class="sub" data-sub>Після реєстрації перша книга безкоштовна.</p>
+<form id="form" novalidate>
+<label class="f">Email<input type="email" name="email" autocomplete="email" placeholder="you@school.ua" required></label><div class="err" data-err="email"></div>
+<label class="f">Пароль<input type="password" name="password" autocomplete="new-password" minlength="8" placeholder="Щонайменше 8 символів" required></label><div class="err" data-err="password"></div>
+<label class="chk reg"><input type="checkbox" name="agree"><span>Я погоджуюся з <a href="../terms/">Умовами використання</a> і <a href="../privacy/">Політикою конфіденційності</a></span></label><div class="err reg" data-err="agree"></div>
+<button class="btn" type="submit" data-submit>Створити кабінет</button>
+<div class="row in hide"><span></span><a href="#" data-forgot>Забули пароль?</a></div>
+<p class="err" data-note role="status" style="color:#444b55"></p>
+</form>
+</section>
+<aside class="side">
+<span class="sq" aria-hidden="true"><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="120" height="144" style="transform: rotate(-8deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="111" r="8.5" fill="#111111"></circle><circle cx="122" cy="111" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="108" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="108" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><path d="M168 200 C176 214 180 222 172 230 C164 238 152 230 158 218 C160 212 164 206 168 200 Z" fill="#1f3fb0"></path></svg></span>
+<h2>Перша книга <span class="mark">безкоштовно</span></h2>
+<ul>
+<li>Завантажте свій підручник у PDF</li>
+<li>Каламар знайде вправи й поставить поля, галочки та стрілки</li>
+<li>Уся книга лишиться у вашому кабінеті</li>
+</ul>
+<p style="margin:22px 0 0;color:#444b55">Далі пакети від $9. <a href="../pricing/">Тарифи</a></p>
+</aside>
+</div>
+</main><footer class="foot"><span>© 2026 Kalamar</span><nav aria-label="Документи"><a href="../privacy/">Політика конфіденційності</a><a href="../terms/">Умови використання</a><a href="../pricing/">Тарифи</a></nav><span style="max-width:420px">Працює лише з файлами, які ви завантажуєте. Ми не надаємо, не зберігаємо й не поширюємо підручники.</span></footer></div><script>const APP_URL='#start';document.querySelectorAll("[data-app]").forEach(a=>a.href=APP_URL);
+/* The form is not connected to the back end yet: on a valid submit it sends the visitor to APP_URL.
+   A developer should replace this with the real sign-up / sign-in request. */
+const f=document.getElementById('form');let mode='reg';
+const setMode=(m)=>{mode=m;document.getElementById('tab-reg').setAttribute('aria-selected',m==='reg');document.getElementById('tab-in').setAttribute('aria-selected',m==='in');
+document.querySelector('[data-title]').textContent=m==='reg'?'Створіть кабінет':'З поверненням';
+document.querySelector('[data-sub]').textContent=m==='reg'?'Після реєстрації перша книга безкоштовна.':'Увійдіть, щоб продовжити роботу з книгами.';
+document.querySelector('[data-submit]').textContent=m==='reg'?'Створити кабінет':'Увійти';
+f.password.autocomplete=m==='reg'?'new-password':'current-password';
+document.querySelectorAll('.reg').forEach(e=>e.classList.toggle('hide',m!=='reg'));document.querySelectorAll('.in').forEach(e=>e.classList.toggle('hide',m!=='in'));
+document.querySelectorAll('[data-err]').forEach(e=>e.textContent='');};
+document.getElementById('tab-reg').onclick=()=>setMode('reg');document.getElementById('tab-in').onclick=()=>setMode('in');
+if(location.hash==='#login')setMode('in');
+f.addEventListener('input',e=>{const k=e.target.name;const el=document.querySelector('[data-err="'+k+'"]');if(el)el.textContent='';});
+document.querySelector('[data-forgot]').onclick=(e)=>{e.preventDefault();document.querySelector('[data-note]').textContent='Відновлення пароля з’явиться разом із кабінетом.';};
+f.addEventListener('submit',e=>{e.preventDefault();let ok=true;const set=(k,m)=>{document.querySelector('[data-err="'+k+'"]').textContent=m;if(m)ok=false;};
+set('email',/^\S+@\S+\.\S+$/.test(f.email.value.trim())?'':'Введіть email, наприклад you@school.ua');
+set('password',f.password.value.length>=8?'':'Пароль має містити щонайменше 8 символів');
+if(mode==='reg')set('agree',f.agree.checked?'':'Потрібна ваша згода з умовами');
+if(ok)location.href=APP_URL;});
+</script></body></html>
