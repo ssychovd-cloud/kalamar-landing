@@ -36,9 +36,12 @@ h1{margin:56px 0 0;font-size:50px;line-height:1.06;font-weight:800;letter-spacin
 .badge{position:absolute;right:-10px;top:-16px;background:#ffe14d;border:2px solid #111;font:700 20px/1 Caveat,cursive;padding:5px 12px 6px;transform:rotate(6deg)}
 .name{font-weight:700;font-size:20px}
 .who{margin-top:4px;color:#444b55;font-size:14px;line-height:1.45;min-height:40px}
-.price{margin-top:18px;display:flex;align-items:baseline;gap:6px}
+.price{margin-top:18px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 6px}
+.price span,.price s{white-space:nowrap}
 .price b{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
 .price span{color:#444b55;font-size:15px}
+.price s{color:#444b55;font-size:18px;margin-left:4px}
+.price s:empty{display:none}
 .per{margin-top:6px;font-size:14px;color:#444b55;min-height:20px}
 .per i{font-style:normal;background:#111;color:#fff;border-radius:6px;padding:1px 7px;margin-left:4px;font-size:12px}
 .books{display:flex;gap:4px;margin:18px 0 20px;min-height:34px;flex-wrap:wrap}
@@ -107,12 +110,12 @@ h1{margin:56px 0 0;font-size:50px;line-height:1.06;font-weight:800;letter-spacin
 <a class="btn" data-app href="#">Оживити підручник</a></div>
 
 <div class="card"><div class="name">Старт</div><div class="who">До 4 підручників. Для вчителя з кількома класами</div>
-<div class="price"><b data-m="$6" data-y="$50">$50</b><span data-m="/ місяць" data-y="/ рік">/ рік</span></div><div class="per" data-m="або $50 за рік" data-y="$4,17 на місяць замість $6">$4,17 на місяць замість $6</div>
+<div class="price"><b data-m="$6" data-y="$4,17">$4,17</b><span>/ місяць</span><s data-m="" data-y="$6">$6</s></div><div class="per" data-m="або $4,17 на місяць при оплаті за рік" data-y="$50 одним платежем за рік">$50 одним платежем за рік</div>
 <div class="books" aria-hidden="true" data-n="4"></div>
 <a class="btn ghost" data-app href="#">Обрати Старт</a></div>
 
 <div class="card best"><span class="badge">для багатьох груп</span><div class="name">Профі</div><div class="who">До 10 підручників. Для репетитора з різними рівнями</div>
-<div class="price"><b data-m="$12" data-y="$100">$100</b><span data-m="/ місяць" data-y="/ рік">/ рік</span></div><div class="per" data-m="або $100 за рік" data-y="$8,33 на місяць замість $12">$8,33 на місяць замість $12</div>
+<div class="price"><b data-m="$12" data-y="$8,33">$8,33</b><span>/ місяць</span><s data-m="" data-y="$12">$12</s></div><div class="per" data-m="або $8,33 на місяць при оплаті за рік" data-y="$100 одним платежем за рік">$100 одним платежем за рік</div>
 <div class="books" aria-hidden="true" data-n="10"></div>
 <a class="btn" data-app href="#">Обрати Профі</a></div>
 
