@@ -222,8 +222,8 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 .ssteps button{min-height:32px!important;padding:2px 6px!important;border:none!important;border-radius:4px!important;background:none!important;font-size:14px!important}
 .ssteps button[aria-current=step]{background:linear-gradient(transparent 55%,#ffe14d 55%,#ffe14d 92%,transparent 92%)!important;color:#111!important}
 .ssteps b{font-size:18px!important}
-.sbar{font-size:13px;margin:12px 0 0!important}
-.ssteps{margin-top:4px!important}
+.sbar{display:none!important}
+.ssteps{margin-top:14px!important}
 /* how */
 .how-grid{display:flex;flex-wrap:wrap;gap:36px;margin-top:32px;align-items:center}
 .how-steps{flex:1 1 360px;display:flex;flex-direction:column;gap:12px}
@@ -266,7 +266,9 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 /* types */
 .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
 .tab{padding:10px 16px;border-radius:20px;font-size:15px;background:transparent;color:inherit;border:1.5px solid #dedbd0;white-space:nowrap}
-.tab small{opacity:.65;font-size:13px}
+#book,#tp,.tabs,#stage{user-select:none;-webkit-user-select:none}
+#tp input,#tp textarea{user-select:text;-webkit-user-select:text}
+.meta .lang{font-size:12px;color:#1f3fb0;border:1.5px solid #1f3fb0;border-radius:999px;padding:2px 10px;background:#fff}
 .tab[aria-selected="true"]{background:#111111;color:#ffffff;border-color:transparent}
 .types-grid{display:flex;flex-wrap:wrap;gap:32px;margin-top:22px;align-items:flex-start}
 .types-main{flex:1 1 560px;min-width:0;max-width:760px}
@@ -497,11 +499,11 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <h2 class="h2">Що вміє Каламар</h2>
 <p class="lead">П'ять видів вправ, які найчастіше трапляються в підручниках для початківців. Спробуйте кожну.</p>
 <div class="tabs" role="tablist" aria-label="Види вправ">
-<button type="button" class="tab" role="tab" aria-selected="true" aria-controls="tp" data-tab="drag">Перетягнути <small>EN A2</small></button>
-<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="sort">Сортувати <small>PL A1</small></button>
-<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="choose">Обрати <small>ES A1</small></button>
-<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="write">Вписати <small>FR A1</small></button>
-<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="connect">З'єднати <small>EN A2</small></button>
+<button type="button" class="tab" role="tab" aria-selected="true" aria-controls="tp" data-tab="drag">Перетягнути</button>
+<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="sort">Сортувати</button>
+<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="choose">Обрати</button>
+<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="write">Вписати</button>
+<button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="connect">З'єднати</button>
 </div>
 <div class="types-grid">
 <div class="types-main"><div class="paper tp flip" id="tp" role="tabpanel" data-tp></div></div>
@@ -816,7 +818,7 @@ const APP_URL = 'login/';
   const S_OK = { 'jabłko': 'owoce', 'gruszka': 'owoce', 'marchew': 'warzywa', 'cebula': 'warzywa' };
   const VF = [{ id: 'v1', text: 'Ana tiene doce años.', ok: 'V' }, { id: 'v2', text: 'Ana es de Madrid.', ok: 'F' }, { id: 'v3', text: 'Ana tiene un perro.', ok: 'F' }];
   const tp = $('[data-tp]');
-  const head = (left, right, n, total) => '<div class="meta"><span>' + left + '</span><b aria-live="polite">' + right.replace('#', '<span>' + n + '</span>') + ' ' + total + '</b></div>';
+  const head = (left, right, n, total, lang) => '<div class="meta"><span>' + left + '</span><span class="lang">' + lang + '</span><b class="vh" aria-live="polite">' + right.replace('#', '<span>' + n + '</span>') + ' ' + total + '</b></div>';
   groups.comic = (id, v) => { Object.keys(T.d).forEach((k) => { if (T.d[k] === v) delete T.d[k]; }); T.d[id] = v; T.dSel = null; renderTab(); };
   groups.sort = (id, v) => { T.s[v] = id; T.sSel = null; renderTab(); };
   let cm = null;
@@ -827,7 +829,7 @@ const APP_URL = 'login/';
     if (T.tab === 'drag') {
       const used = Object.values(T.d), done = Object.keys(D_OK).filter((k) => T.d[k] === D_OK[k]).length, hint = !T.dSel && used.length === 0;
       const B = [{ id: 'b1', who: 'Tom' }, { id: 'b2', who: 'Ann', text: "Hi, Tom! I'm Ann. I'm new." }, { id: 'b3', who: 'Tom' }, { id: 'b4', who: 'Ann, after class' }];
-      tp.innerHTML = head('Unit 1 · First day', 'Виконано # з', done, '3') + '<h3 class="ex">Ex. 2 Complete the comic.</h3><div class="comic">' +
+      tp.innerHTML = head('Unit 1 · First day', 'Виконано # з', done, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 2 Complete the comic.</h3><div class="comic">' +
         B.map((b) => { const v = T.d[b.id]; return '<div class="cb"><div class="who">' + b.who + '</div>' + (b.text ? '<div style="margin-top:4px">' + esc(b.text) + '</div>' : '<button type="button" class="gap' + (v ? (v === D_OK[b.id] ? ' ok' : ' bad') : '') + (hint && b.id === 'b1' ? ' hint' : '') + '" data-drop="comic" data-id="' + b.id + '" aria-label="Пропуск">' + esc(v || '') + '</button>') + '</div>'; }).join('') +
         '</div><div class="chips" data-chips="comic"></div>';
       const P = ['Nice to meet you!', 'See you later!', 'Good morning!'], box = $('[data-chips="comic"]', tp);
@@ -837,7 +839,7 @@ const APP_URL = 'login/';
     } else if (T.tab === 'sort') {
       const done = Object.keys(T.s).filter((k) => S_OK[k] === T.s[k]).length, hint = !T.sSel && !Object.keys(T.s).length;
       const left = Object.keys(S_OK).filter((k) => !T.s[k]);
-      tp.innerHTML = head('Lekcja 3 · Na targu', 'Wykonano # z', done, '4') + '<h3 class="ex">Ćw. 2 Posortuj słowa.</h3><div class="chips" data-chips="sort" style="min-height:42px"></div><div class="sort-cols' + (T.sSel ? ' armed' : '') + '">' +
+      tp.innerHTML = head('Lekcja 3 · Na targu', 'Wykonano # z', done, '4', 'Польська · A1') + '<h3 class="ex">Ćw. 2 Posortuj słowa.</h3><div class="chips" data-chips="sort" style="min-height:42px"></div><div class="sort-cols' + (T.sSel ? ' armed' : '') + '">' +
         ['owoce', 'warzywa'].map((c) => '<button type="button" class="scol" data-drop="sort" data-id="' + c + '"><span class="l">' + c + '</span><span class="v">' + (Object.keys(T.s).filter((k) => T.s[k] === c).map((k) => esc(k) + (S_OK[k] === c ? '' : ' ✗')).join(', ') || '&nbsp;') + '</span></button>').join('') + '</div>' +
         (left.length ? '' : '<button type="button" class="linkbtn" data-sreset style="color:#6b7480;font-size:13px;margin-top:8px">Почати знову</button>');
       const box = $('[data-chips="sort"]', tp);
@@ -847,20 +849,20 @@ const APP_URL = 'login/';
       const r = $('[data-sreset]', tp); if (r) r.addEventListener('click', () => { T.s = {}; renderTab(); });
     } else if (T.tab === 'choose') {
       const done = VF.filter((r) => T.vf[r.id] === r.ok).length;
-      tp.innerHTML = head('Lección 1 · Me presento', 'Completado # de', done, '3') +
+      tp.innerHTML = head('Lección 1 · Me presento', 'Completado # de', done, '3', 'Іспанська · A1') +
         '<p style="margin:12px 0 0;font-size:15px;line-height:1.6;background:#f6f3ea;padding:10px 12px;border-radius:8px">¡Hola! Me llamo Ana. Tengo doce años. Soy de Sevilla y tengo un gato.</p><h3 class="ex">Ej. 3 ¿Verdadero o falso? Marca con ✓.</h3>' +
         '<div class="vf"><span></span><span style="text-align:center;font-size:12px;color:#6b7480">V</span><span style="text-align:center;font-size:12px;color:#6b7480">F</span>' +
         VF.map((r) => '<span>' + r.text + '</span>' + ['V', 'F'].map((v) => '<button type="button" class="tick' + (T.vf[r.id] === v ? ' on' : '') + '" aria-pressed="' + (T.vf[r.id] === v) + '" aria-label="' + (v === 'V' ? 'Verdadero' : 'Falso') + ': ' + esc(r.text) + '" data-vf="' + r.id + ':' + v + '">' + (T.vf[r.id] === v ? '✓' : '·') + '</button>').join('')).join('') + '</div>';
       $$('[data-vf]', tp).forEach((b) => b.addEventListener('click', () => { const [id, v] = b.dataset.vf.split(':'); T.vf[id] = v; renderTab(); }));
     } else if (T.tab === 'write') {
       const done = (T.fr1.trim() ? 1 : 0) + (T.fr2.trim() ? 1 : 0);
-      tp.innerHTML = head('Unité 2 · Chez moi', 'Terminé # sur', done, '2') + '<h3 class="ex">Ex. 4 Décris ta chambre.</h3>' +
+      tp.innerHTML = head('Unité 2 · Chez moi', 'Terminé # sur', done, '2', 'Французька · A1') + '<h3 class="ex">Ex. 4 Décris ta chambre.</h3>' +
         '<div class="wl" style="color:#8a929c"><span>0</span><span style="flex:1;border-bottom:1.5px dotted #c3c9d1"><span class="hand" style="font-size:26px">Dans ma chambre, il y a un lit.</span></span><span aria-label="Зразок, не змінюється">🔒</span></div>' +
         '<label class="wl">1 Il y a<input data-fr="fr1" autocomplete="off" placeholder="..." class="' + (done ? '' : 'hint') + '"></label><label class="wl">2 Ma chambre est<input data-fr="fr2" autocomplete="off" placeholder="..."></label>' +
         '<p style="margin:14px 0 0;font-size:13px;color:#6b7480">Відкрита відповідь: Каламар не вигадує правильний варіант, він лише фіксує, що рядок заповнено.</p>';
       $$('[data-fr]', tp).forEach((i) => { i.value = T[i.dataset.fr]; i.addEventListener('input', () => { T[i.dataset.fr] = i.value; i.classList.remove('hint'); const n = (T.fr1.trim() ? 1 : 0) + (T.fr2.trim() ? 1 : 0); $('.meta b span', tp).textContent = n; }); });
     } else {
-      tp.innerHTML = head('Unit 5 · Things', 'Виконано # з', 0, '3') + '<h3 class="ex">Ex. 1 Match the words and the pictures.</h3><div class="match" data-match="tab"></div>';
+      tp.innerHTML = head('Unit 5 · Things', 'Виконано # з', 0, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 1 Match the words and the pictures.</h3><div class="match" data-match="tab"></div>';
       cm = makeMatch($('[data-match="tab"]', tp), [{ id: 'c1', label: 'apple' }, { id: 'c2', label: 'bike' }, { id: 'c3', label: 'cat' }], [{ id: 'p1', label: '🐱', aria: 'кіт', big: true }, { id: 'p2', label: '🍎', aria: 'яблуко', big: true }, { id: 'p3', label: '🚲', aria: 'велосипед', big: true }], { c1: 'p2', c2: 'p3', c3: 'p1' }, () => { $('.meta b span', tp).textContent = cm.score(); });
     }
   }
