@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Тарифи - Kalamar</title>
-<meta name="description" content="Перша книга безкоштовно. Далі пакети: 3 книги за $9, 10 книг за $19, 30 книг за $39.">
+<meta name="description" content="Половина першого підручника безкоштовно. Далі тарифи: 4 підручники за $6 на місяць, 10 підручників за $12. Оплата за рік на 30% дешевша.">
 <meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦑%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,12 @@ h1{margin:56px 0 0;font-size:50px;line-height:1.06;font-weight:800;letter-spacin
 .books span:nth-child(3n+1){background:#ffe14d}.books span:nth-child(3n+2){background:#ffc2d1}.books span:nth-child(3n){background:#c9e8ff}
 .books em{font-style:normal;font-family:Caveat,cursive;font-size:22px;margin-left:6px;align-self:center}
 .card .btn{margin-top:auto;width:100%}
+.per-toggle{display:inline-flex;margin-top:26px;border:2px solid #111;border-radius:999px;padding:4px;background:#fff;gap:4px}
+.per-toggle button{font:500 15px Rubik,sans-serif;border:0;background:transparent;color:#111;padding:9px 18px;border-radius:999px;cursor:pointer}
+.per-toggle button[aria-pressed="true"]{background:#111;color:#fff}
+.per-toggle b{background:#ffe14d;color:#111;border-radius:6px;padding:1px 6px;margin-left:4px;font-weight:700;font-size:13px}
+.books.half span{background:linear-gradient(90deg,#ffe14d 50%,#fff 50%)!important}
+
 .inc{margin-top:64px;display:grid;grid-template-columns:1.1fr 2fr;gap:40px;align-items:start}
 .inc h2,.faq h2{margin:0;font-size:32px;font-weight:800;letter-spacing:-.02em}
 .list{display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;margin:0;padding:0;list-style:none}
@@ -90,36 +96,37 @@ h1{margin:56px 0 0;font-size:50px;line-height:1.06;font-weight:800;letter-spacin
 </header>
 
 <main>
-<h1>Перша книга <span class="mark">безкоштовно.</span> Далі - пакети книг.</h1>
-<p class="lead">Зареєструйтеся й оживіть один підручник повністю. Сподобається - оберіть пакет на стільки книг, скільки вам потрібно. Без підписки.</p>
+<h1>Пів книги <span class="mark">безкоштовно.</span> Далі - тариф під ваші підручники.</h1>
+<p class="lead">Зареєструйтеся й оживіть половину свого підручника. Сподобається - оберіть тариф на стільки підручників, скільки ви ведете.</p>
+<div class="per-toggle" role="group" aria-label="Період оплати"><button type="button" data-period="m" aria-pressed="false">Щомісяця</button><button type="button" data-period="y" aria-pressed="true">За рік <b>-30%</b></button></div>
 
 <div class="grid">
-<div class="card free"><div class="name">Перша книга</div><div class="who">Щоб спробувати на своєму підручнику</div>
+<div class="card free"><div class="name">Спробувати</div><div class="who">Половина першого підручника, щоб побачити результат</div>
 <div class="price"><b>$0</b></div><div class="per">після реєстрації</div>
-<div class="books" aria-hidden="true" data-n="1"></div>
-<a class="btn" data-app href="#">Оживити першу книгу</a></div>
+<div class="books half" aria-hidden="true" data-n="1"></div>
+<a class="btn" data-app href="#">Оживити підручник</a></div>
 
-<div class="card"><div class="name">3 книги</div><div class="who">Для вчителя з одним-двома курсами</div>
-<div class="price"><b>$9</b></div><div class="per">$3 за книгу</div>
-<div class="books" aria-hidden="true" data-n="3"></div>
-<a class="btn ghost" data-app href="#">Обрати пакет</a></div>
+<div class="card"><div class="name">Старт</div><div class="who">До 4 підручників. Для вчителя з кількома класами</div>
+<div class="price"><b data-m="$6" data-y="$50">$50</b><span data-m="/ місяць" data-y="/ рік">/ рік</span></div><div class="per" data-m="або $50 за рік" data-y="$4,17 на місяць замість $6">$4,17 на місяць замість $6</div>
+<div class="books" aria-hidden="true" data-n="4"></div>
+<a class="btn ghost" data-app href="#">Обрати Старт</a></div>
 
-<div class="card best"><span class="badge">найвигідніше</span><div class="name">10 книг</div><div class="who">Для репетитора або вчителя кількох класів</div>
-<div class="price"><b>$19</b></div><div class="per">$1,90 за книгу <i>-37%</i></div>
+<div class="card best"><span class="badge">для багатьох груп</span><div class="name">Профі</div><div class="who">До 10 підручників. Для репетитора з різними рівнями</div>
+<div class="price"><b data-m="$12" data-y="$100">$100</b><span data-m="/ місяць" data-y="/ рік">/ рік</span></div><div class="per" data-m="або $100 за рік" data-y="$8,33 на місяць замість $12">$8,33 на місяць замість $12</div>
 <div class="books" aria-hidden="true" data-n="10"></div>
-<a class="btn" data-app href="#">Обрати пакет</a></div>
+<a class="btn" data-app href="#">Обрати Профі</a></div>
 
-<div class="card"><div class="name">30 книг</div><div class="who">Для школи або мовних курсів</div>
-<div class="price"><b>$39</b></div><div class="per">$1,30 за книгу <i>-57%</i></div>
-<div class="books" aria-hidden="true" data-n="30"></div>
-<a class="btn ghost" data-app href="#">Обрати пакет</a></div>
+<div class="card"><div class="name">Школа</div><div class="who">Кілька вчителів і підручників без ліміту</div>
+<div class="price"><b style="font-size:34px">за запитом</b></div><div class="per">ціна залежить від кількості вчителів</div>
+<div class="books" aria-hidden="true" data-n="12" data-inf></div>
+<a class="btn ghost" data-app href="#">Написати нам</a></div>
 </div>
 
 <section class="inc">
-<h2>У кожному пакеті</h2>
+<h2>У кожному тарифі</h2>
 <ul class="list">
 <li>Усі п'ять видів вправ: перетягнути, сортувати, обрати, вписати, з'єднати</li>
-<li>Уся оброблена книга у вашому кабінеті, сторінка за сторінкою</li>
+<li>Усі оживлені підручники у вашому кабінеті, поки тариф активний</li>
 <li>Перевірка лише того, що видно на сторінці</li>
 <li>Зразки в підручнику лишаються незмінними</li>
 <li>Робота з клавіатури, без мишки</li>
@@ -129,23 +136,25 @@ h1{margin:56px 0 0;font-size:50px;line-height:1.06;font-weight:800;letter-spacin
 
 <section class="faq">
 <h2>Питання про оплату</h2>
-<details><summary>Що вважається однією книгою?</summary><p>Один підручник, який ви завантажуєте у PDF. Каламар оживляє його сторінки, і вся книга лишається у вашому кабінеті.</p></details>
-<details><summary>Як отримати безкоштовну книгу?</summary><p>Зареєструйтеся й завантажте свій підручник. Перша книга безкоштовна, оплата не потрібна.</p></details>
-<details><summary>Що, коли книги в пакеті закінчаться?</summary><p>Оберіть новий пакет. Уже оживлені книги лишаються у вашому кабінеті.</p></details>
-<details><summary>Це підписка?</summary><p>Ні. Ви платите один раз за пакет книг.</p></details>
+<details><summary>Що вважається одним підручником?</summary><p>Один PDF, який ви завантажуєте. Якщо до підручника є окремий робочий зошит, це окремий підручник.</p></details>
+<details><summary>Що можна спробувати безкоштовно?</summary><p>Після реєстрації Каламар оживить половину сторінок вашого першого підручника. Так ви побачите результат на своїй книзі, а не на прикладі.</p></details>
+<details><summary>Що, коли місця в тарифі закінчаться?</summary><p>Перейдіть на більший тариф. Уже оживлені підручники лишаються з вами.</p></details>
+<details><summary>Можна замінити підручник іншим?</summary><p>Ні. Кожен завантажений підручник займає своє місце в тарифі.</p></details>
+<details><summary>Що буде, якщо перестати платити?</summary><p>Підручники в кабінеті закриються на замок. Щойно ви поновите оплату, вони знову відкриються з усіма сторінками.</p></details>
+<details><summary>Це підписка?</summary><p>Так. Ви платите щомісяця або раз на рік. Оплата за рік на 30% дешевша.</p></details>
 </section>
 
 <section class="cta">
 <span class="sq"><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="110" height="132" style="transform: rotate(-8deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M58 132 C30 122 18 98 24 72 C27 60 40 58 42 68"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="111" r="8.5" fill="#111111"></circle><circle cx="122" cy="111" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="108" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="108" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><path d="M168 200 C176 214 180 222 172 230 C164 238 152 230 158 218 C160 212 164 206 168 200 Z" fill="#1f3fb0"></path></svg></span>
-<h2>Почніть з безкоштовної книги. Пакет оберете потім.</h2>
-<a class="btn" data-app href="#">Оживити першу книгу</a>
+<h2>Почніть з половини свого підручника. Тариф оберете потім.</h2>
+<a class="btn" data-app href="#">Оживити підручник</a>
 </section>
 </main>
 
 <footer class="foot">
 <span>© 2026 Kalamar</span>
 <nav style="display:flex;gap:18px;flex-wrap:wrap" aria-label="Документи"><a href="../privacy/">Політика конфіденційності</a><a href="../terms/">Умови використання</a></nav>
-<span style="max-width:420px">Працює лише з файлами, які ви завантажуєте. Ми не надаємо, не зберігаємо й не поширюємо підручники.</span>
+<span style="max-width:420px">Працює лише з файлами, які ви завантажуєте. Ми не надаємо підручники й не поширюємо їх.</span>
 <span style="max-width:380px">Ваша сторінка надсилається моделі штучного інтелекту лише щоб знайти вправи.</span>
 </footer>
 </div>
@@ -155,8 +164,13 @@ const APP_URL = '../login/';
 document.querySelectorAll('[data-app]').forEach((a) => (a.href = APP_URL));
 document.querySelectorAll('.books').forEach((b) => {
   const n = +b.dataset.n, show = Math.min(n, 12);
-  b.innerHTML = Array.from({ length: show }, (_, i) => '<span style="transition-delay:' + (i * 40) + 'ms"></span>').join('') + (n > show ? '<em>+' + (n - show) + '</em>' : '');
+  b.innerHTML = Array.from({ length: show }, (_, i) => '<span style="transition-delay:' + (i * 40) + 'ms"></span>').join('') + (n > show ? '<em>+' + (n - show) + '</em>' : '') + ('inf' in b.dataset ? '<em>∞</em>' : '');
 });
+document.querySelectorAll('[data-period]').forEach((btn) => btn.addEventListener('click', () => {
+  const p = btn.dataset.period;
+  document.querySelectorAll('[data-period]').forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+  document.querySelectorAll('[data-m][data-y]').forEach((el) => (el.textContent = el.dataset[p]));
+}));
 const cards = document.querySelectorAll('.card');
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { const i = [...cards].indexOf(e.target); setTimeout(() => e.target.classList.add('in'), i * 110); io.unobserve(e.target); } }), { threshold: .2 });
