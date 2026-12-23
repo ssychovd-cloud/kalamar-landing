@@ -6,7 +6,7 @@
 <title>Kalamar - сторінка підручника стає інтерактивною</title>
 <meta name="description" content="Сервіс для вчителів мов: завантажте підручник у PDF, і Каламар поставить на його сторінках поля, галочки та стрілки. Половина першого підручника безкоштовно.">
 <meta property="og:title" content="Kalamar - не передруковуйте вправи. Оживіть сторінку.">
-<meta property="og:description" content="Підручник, який учні заповнюють просто на екрані. Половина першого підручника безкоштовно.">
+<meta property="og:description" content="Підручник, який заповнюють просто на екрані, і заняття з його сторінок. Половина першого підручника безкоштовно.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🦑%3C/text%3E%3C/svg%3E">
@@ -404,6 +404,86 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
  .how.auto .ctl,.how.auto .fill{opacity:1}
  .how.auto .st{opacity:1}
 }
+/* ---------- 23.12: course, lesson, pupils ---------- */
+.mkr{background:linear-gradient(transparent 60%,#ffe14d 60%,#ffe14d 92%,transparent 92%);padding:0 4px}
+.sqv{display:inline-block;line-height:0;pointer-events:none}.sqv svg{height:auto;overflow:visible}
+.sky{background:#dcefff!important}.blush{background:#ffe3ea!important}
+.ybtn{background:#ffe14d;color:#111;border:2px solid #111;border-bottom-width:5px;border-radius:12px;font-weight:500;font-size:16px;padding:12px 20px}
+.ybtn:disabled{background:#efeee8;border-color:#d8d5ca;color:#6b7480;cursor:default}
+.lab{margin-top:30px;background:#fff;border:2px solid #111;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px rgba(10,25,40,.14);min-height:500px;display:flex}
+.lab>div{flex:1;min-width:0}
+.lab-build{display:grid;grid-template-columns:1fr 1.15fr}
+.lab-src{display:flex;flex-direction:column;padding:28px;background:#f6f5ef}.lab-plan{padding:28px;position:relative}
+.lab-h{font-size:14px;color:#5b6270}.lab-t{font-weight:900;font-size:26px;letter-spacing:-.02em;margin-top:4px;padding-right:110px}
+.lab-sq{position:absolute;right:0;top:4px}
+.src{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.sc{display:flex;flex-direction:column;gap:10px;text-align:left;background:#fff;border:1.5px solid #dedbd0;border-radius:12px;padding:12px;color:#111;font-size:15px;transition:transform .2s,border-color .2s,opacity .2s;min-height:150px}
+.sc:not(:disabled):hover{transform:translateY(-3px) rotate(-1deg);border-color:#1f3fb0}
+.sc:disabled{opacity:.45;cursor:default}
+.sc b,.plan b,.run-steps b{font-weight:500;display:block;line-height:1.25}.sc small,.plan small,.run-steps small{display:block;color:#5b6270;font-size:13px;margin-top:2px;line-height:1.3}
+.pv{flex:1;min-height:66px;border-radius:7px;display:grid;place-items:center;overflow:hidden;position:relative}
+.pv.p{align-items:end}.pv.p span{width:74px;height:56px;background:#fff;border:1.5px solid #111;border-bottom:none;border-radius:4px 4px 0 0;display:block;padding:7px}
+.pv.p span i{display:block;height:4px;background:#d6dbe3;margin-bottom:6px;border-radius:2px}.pv.p span i.f{height:9px;border:1.5px dashed #1f3fb0;background:#eef2fb;width:60%}
+.pv.l{background:#e8ecf7;color:#1f3fb0}.pv.t{background:#fff8c9;font:700 24px/1 Caveat,cursive}
+.plan{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:9px;min-height:262px}
+.plan li{display:flex;align-items:center;gap:12px;border:1.5px solid #e4e1d6;border-radius:12px;padding:9px 12px;font-size:15px;background:#fff}
+.plan li.in{animation:kSplash .4s cubic-bezier(.2,.8,.3,1.1) both}
+.plan li.ph{border-style:dashed;color:#6b7480;background:none;min-height:56px}
+.plan .num,.run-steps .num{flex:none;width:28px;height:28px;border-radius:50%;background:#1f3fb0;color:#fff;display:grid;place-items:center;font-size:14px;font-weight:500}
+.plan .rm{margin-left:auto;background:none;border:none;color:#6b7480;font-size:16px;width:36px;height:36px;border-radius:8px}
+.lab-go{display:flex;align-items:center;gap:14px;margin-top:18px;font-size:14px;color:#5b6270;flex-wrap:wrap}
+.lab-run{display:flex;flex-direction:column}.lab-run[hidden],.lab-fin[hidden],.lab-build[hidden]{display:none!important}
+.run-top{position:relative;display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:4px solid #ecebe4;font-size:15px}
+.run-top b{font-weight:500;display:block}.run-top small{color:#5b6270}.run-top i{position:absolute;left:0;bottom:-4px;height:4px;background:#1f3fb0;transition:width .35s}
+.run-x{background:none;border:none;width:36px;height:36px;font-size:17px;color:#111}
+.run-mid{flex:1;display:grid;grid-template-columns:230px 1fr;min-height:360px}
+.run-steps{list-style:none;margin:0;padding:14px 12px;border-right:1px solid #e4e1d6;display:flex;flex-direction:column;gap:4px;font-size:14px}
+.run-steps li{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px}.run-steps li.on{background:#dfe7fb}
+.run-steps .num{background:#efeee8;color:#111}.run-steps li.on .num{background:#1f3fb0;color:#fff}.run-steps li.ok .num{background:#111;color:#fff}
+.run-view{background:#f6f5ef;padding:24px;display:grid;place-items:center}
+.rp{width:100%;max-width:470px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 14px 30px rgba(10,15,30,.12);font-size:16px}
+.rp .rh{display:flex;align-items:center;gap:10px;padding:14px 20px;background:#ffe3ea;font-size:14px}.rp .rh b{font-weight:900;font-size:20px}.rp .rh em{margin-left:auto;font-style:normal;background:#111;color:#fff;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:13px}
+.rp .rb{padding:18px 20px 22px}.rp .rb p{margin:0 0 12px;font-weight:500}
+.rp label:focus-within{outline:none}
+.rp label{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}.rp input{width:92px;height:36px;border:1.5px solid #1f3fb0;border-radius:8px;background:#eef2fb;font:700 24px/1 Caveat,cursive;color:#1f3fb0;text-align:center;padding:0 6px}
+.rp.link{text-align:center;padding:30px}.rp.link .play{width:72px;height:52px;border-radius:14px;background:#1f3fb0;color:#fff;border:none;display:grid;place-items:center;margin:0 auto 16px;padding:0}
+.rp.link h4,.rp.task h4{margin:0;font-weight:900;font-size:24px;letter-spacing:-.02em}.rp.link p,.rp.task p{margin:8px 0 0;color:#444b55;line-height:1.5}
+.rp.task{background:#fff8c9;padding:30px;box-shadow:none}
+.run-bot{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 18px;border-top:1px solid #e4e1d6;font-size:14px}
+.lwho{background:#efeee8;padding:9px 14px;border-radius:10px;font-weight:500}.tools{display:flex;gap:20px}.tools span{display:flex;align-items:center;gap:6px}
+.nav2{display:flex;align-items:center;gap:12px;white-space:nowrap}.arr{width:48px;height:44px;padding:0;font-size:24px;line-height:1;border-radius:11px}.arr:not(.ybtn){border:none;background:#efeee8;color:#111}.arr:disabled{opacity:.4}
+.lab .lab-fin{background:#ffe14d;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px}
+.lab-fin h3{font-weight:900;font-size:36px;letter-spacing:-.03em;margin:14px 0 0}.lab-fin p{margin:8px 0 22px;font-size:17px}
+.bento{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;margin-top:28px}
+.bento>:nth-child(3){order:4}.bento>:nth-child(4){order:3;}
+.bt{background:#fff8c9;border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.bt h3{font-weight:900;font-size:24px;letter-spacing:-.02em;margin:20px 0 0}.bt p{margin:6px 0 0;color:#333a44;font-size:17px;line-height:1.5;max-width:460px}
+.bt-v{position:relative;height:190px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.mini{background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 8px 20px rgba(10,15,30,.08);font-size:16px;color:#111}.mini b{font-weight:500;display:block}.mini small{display:block;font-size:13px;color:#5b6270;margin-top:2px}
+.rowm{display:flex;align-items:center;gap:12px}.rowm+.rowm{margin-left:28px}
+.ava{flex:none;width:42px;height:42px;border-radius:50%;background:#dcd2fb;display:grid;place-items:center;font-weight:900;font-size:15px}.ava.v{background:#ffd9b0}
+.ymini{margin-left:auto;background:#ffe14d;border:1.5px solid #111;border-radius:9px;padding:6px 11px;font-size:13px;font-weight:500}
+.w{padding:7px 0;border-top:1px solid #ecebe4;margin-top:6px;font-weight:500}.w+.w{margin-top:0}.w span{font-weight:400;color:#444b55}.w.new{color:#1f3fb0}.w.new span{color:#1f3fb0}
+.hw{max-width:300px}.cp{display:inline-block;margin-top:12px;background:#111;color:#fff;border-radius:9px;padding:8px 14px;font-size:14px;font-weight:500}
+.bt-mail{position:absolute;right:-24px;top:34px}.bt.blush{overflow:hidden}
+.zm{position:relative;width:min(100%,330px);height:172px;margin:0 auto;background:#fff;border:2px solid #111;border-radius:12px;overflow:hidden;display:flex}
+.zs{width:70px;background:repeating-linear-gradient(#dfe7fb 0 12px,transparent 12px 22px) 12px 16px/46px 88px no-repeat;border-right:1.5px solid #e4e1d6;animation:zHide 6s ease-in-out infinite}
+@keyframes zHide{0%,30%{margin-left:0}45%,90%{margin-left:-70px}100%{margin-left:0}}
+.zp{flex:1;margin:16px 26px 0;background:#fff;border:1.5px solid #d6dbe3;border-bottom:none;border-radius:6px 6px 0 0;padding:18px}
+.zp i{display:block;height:7px;border-radius:3px;background:#d6dbe3;margin-bottom:12px}.zp i.f{height:20px;border:1.5px dashed #1f3fb0;background:#eef2fb;width:70%}.zp i.s{width:45%}
+.zc{position:absolute;right:10px;top:10px;background:#1f3fb0;color:#fff;font-size:12px;border-radius:20px;padding:3px 10px}
+.faqw{display:flex;gap:56px;align-items:flex-start}.faqw .faq{flex:1 1 auto;width:100%}
+.faq-sq{flex:none;width:230px;text-align:center;margin-top:56px;position:sticky;top:60px}.faq-sq .hand{display:block;font-size:28px;font-weight:700;color:#1f3fb0;transform:rotate(-3deg);margin-top:12px}
+.final{background:#ffe14d;border-radius:26px;padding:60px 56px 64px;margin:40px 0 64px}.final .muted,.final .hz-sub{color:#333}.final .hz-tag{background:#fff}.final .hz.over{background:#fff8c9}
+.m-final{right:60px;top:64px}
+@media (max-width:980px){.lab-build{grid-template-columns:1fr}.plan{min-height:0}.tools{display:none}.run-mid{grid-template-columns:190px 1fr}.faq-sq{display:none}}
+@media (max-width:680px){
+ .lab-src,.lab-plan{padding:20px 16px}.sc{min-height:0;font-size:14px;padding:10px}.lab-t{font-size:22px}.bt-mail{top:84px;right:-22px}.hsay{right:62px!important}.lab-sq{top:6px;transform:scale(.8);transform-origin:right top}
+ .run-mid{grid-template-columns:1fr}.run-steps{display:none}.run-view{padding:18px 14px}
+ .bento{grid-template-columns:1fr}.bento>*{order:0!important}.bt{padding:20px 18px}.bt h3{font-size:22px}.rowm+.rowm{margin-left:0}.ymini{font-size:12px;padding:5px 8px}
+ .final{padding:150px 20px 40px;margin:24px 0 44px}.final h2{padding-right:0}.m-final{right:50%;top:18px;transform:translateX(50%) scale(.62);transform-origin:top center}
+}
+@media (prefers-reduced-motion:reduce){.zs{animation:none;margin-left:-70px}.plan li.in{animation:none}}
 </style>
 </head>
 <body>
@@ -412,7 +492,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <div class="wrap">
 <header class="hdr">
 <span style="font-weight: 900; font-size: 26px; letter-spacing: -0.02em">kalamar<span style="color: #e8467c">.</span></span>
-<nav class="nav" aria-label="Головне меню"><a href="#hero-demo">Як це працює</a><a href="#types">Вправи</a><a href="#faq">Питання</a><a href="pricing/">Тарифи</a><a class="btn" href="#upload">Оживити книгу</a></nav>
+<nav class="nav" aria-label="Головне меню"><a href="#hero-demo">Як це працює</a><a href="#types">Вправи</a><a href="#lesson">Заняття</a><a href="#faq">Питання</a><a href="pricing/">Тарифи</a><a class="btn" href="#upload">Оживити книгу</a></nav>
 </header>
 
 <main>
@@ -421,14 +501,14 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <div class="hero-l">
 
 <h1 class="h1">Не передруковуйте вправи. <span style="background: linear-gradient(transparent 60%, #ffe14d 60%, #ffe14d 92%, transparent 92%); padding: 0 4px">Оживіть сторінку.</span></h1>
-<p class="sub">Сервіс для вчителів мов. Завантажте підручник у PDF, і Каламар поставить на його сторінках поля, галочки та стрілки там, де учень писав би ручкою.</p>
+<p class="sub">Сервіс для вчителів мов. Завантажте підручник у PDF, і Каламар поставить на його сторінках поля, галочки та стрілки там, де учень писав би ручкою. Зі сторінок ви збираєте курс і ведете заняття в одному вікні.</p>
 <div id="upload" class="zone hz" data-zone>
  <div class="z-idle">
   <div class="hz-row"><label class="btn hz-btn">Оживити підручник <span class="hz-tag">безкоштовно</span><input class="vh" type="file" accept="application/pdf,.pdf" data-file></label></div>
   <div class="hz-sub" data-zone-hint><span class="t-desk">або перетягніть PDF підручника сюди · 1-2 хвилини на сторінку</span><span class="t-touch">PDF підручника з телефона, хмари або пошти · 1-2 хвилини на сторінку</span></div>
  </div>
  <div class="z-done" hidden>
-  <div class="done-row" aria-live="polite"><span class="ok splash" aria-hidden="true">✓</span><div><div class="zone-t">Підручник «<span data-fname></span>» прийнято</div><div class="zone-s">Далі створіть кабінет, і Каламар почне оживляти сторінки: 1-2 хвилини на кожну.</div></div></div>
+  <div class="done-row" aria-live="polite"><span class="ok splash" aria-hidden="true">✓</span><div><div class="zone-t">Підручник "<span data-fname></span>" прийнято</div><div class="zone-s">Далі створіть кабінет, і Каламар почне оживляти сторінки: 1-2 хвилини на кожну.</div></div></div>
   <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:16px"><a class="btn" data-app href="#">Продовжити →</a><button class="linkbtn" type="button" data-clear>Інший файл</button></div>
  </div>
 </div>
@@ -468,13 +548,13 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <svg class="bink" data-ink aria-hidden="true"></svg>
 <div class="veil" aria-hidden="true"></div>
 <div class="sweep" aria-hidden="true"><span class="m " style=""><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="44" height="52" style="transform: rotate(180deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="114" r="8.5" fill="#111111"></circle><circle cx="122" cy="114" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="111" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="111" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path></svg></span></div>
-<div class="bcur" data-cur aria-hidden="true"><svg viewBox="0 0 14 19" width="18"><path d="M1 1v14l3.8-3.4 2.9 6.4 2.6-1.1-2.8-6.3H13z" fill="#e8467c" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Учень</span></div>
-<div class="bstamp" aria-hidden="true">Молодець! 9 з 9</div>
+<div class="bcur" data-cur aria-hidden="true"><svg viewBox="0 0 14 19" width="18"><path d="M1 1v14l3.8-3.4 2.9 6.4 2.6-1.1-2.8-6.3H13z" fill="#e8467c" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg><span>Ваня</span></div>
+<div class="bstamp" aria-hidden="true">Сторінку заповнено</div>
 </div>
 </div>
-<div class="sbar"><span class="sstat" data-status>Завантажуємо сторінку…</span><span class="sprog"><b aria-live="polite" data-done>Виконано 0 з 9</b><span class="strack"><i data-trk></i></span></span></div>
+<div class="sbar"><span class="sstat" data-status>Завантажуємо сторінку…</span><span class="sprog"><b aria-live="polite" data-done>Заповнено 0 з 9</b><span class="strack"><i data-trk></i></span></span></div>
 <div class="ssteps" data-steps>
-<button type="button" data-t="0" aria-current="step"><b>1</b>Завантажили</button><span aria-hidden="true">·</span><button type="button" data-t="1.4"><b>2</b>Знайшли вправи</button><span aria-hidden="true">·</span><button type="button" data-t="3.3"><b>3</b>Учень працює</button>
+<button type="button" data-t="0" aria-current="step"><b>1</b>Завантажили</button><span aria-hidden="true">·</span><button type="button" data-t="1.4"><b>2</b>Знайшли вправи</button><span aria-hidden="true">·</span><button type="button" data-t="3.3"><b>3</b>Ведете заняття</button>
 </div>
 <p class="shint vh" data-hint>Торкніться сторінки, щоб спробувати самому.</p>
 </div>
@@ -489,15 +569,15 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <h2 class="h2">Знайомо?</h2>
 <div class="cards3">
 <div class="surface pain reveal"><div class="when">неділя, 23:40</div><p>Ви досі передруковуєте вправу з підручника в Google Form.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> сторінка підручника стає вправою сама, без жодного передруку.</span></div></div>
-<div class="surface pain reveal d1"><div class="when">понеділок, 8:30</div><p>Половина класу забула зошит. Друга половина - ксерокопію.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> учні працюють просто на екрані, без зошита й без ксерокопій.</span></div></div>
-<div class="surface pain reveal d2"><div class="when">середа, онлайн</div><p>Урок у Zoom, а вправа є тільки на папері.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> та сама сторінка підходить і для класу, і для онлайн-уроку.</span></div></div>
+<div class="surface pain reveal d1 sky"><div class="when">понеділок, 8:30</div><p>Два підручники, відео і завдання в чаті. П'ять вкладок ще до початку уроку.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> усе стоїть в одному уроці по порядку, а ви гортаєте кроки.</span></div></div>
+<div class="surface pain reveal d2 blush"><div class="when">середа, онлайн</div><p>"На якій сторінці ми зупинилися?" - питає учень. Ви теж не пам'ятаєте.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відкриваєте учня, натискаєте "Продовжити" і ведете далі з того ж місця.</span></div></div>
 </div>
 </section>
 
 <!-- 4. TYPES -->
 <section id="types">
-<h2 class="h2">Що вміє Каламар</h2>
-<p class="lead">П'ять видів вправ, які найчастіше трапляються в підручниках для початківців. Спробуйте кожну.</p>
+<h2 class="h2">Сторінка стає вправою</h2>
+<p class="lead">Каламар знаходить п'ять видів вправ, які найчастіше трапляються в підручниках для початківців. Спробуйте кожну.</p>
 <div class="tabs" role="tablist" aria-label="Види вправ">
 <button type="button" class="tab" role="tab" aria-selected="true" aria-controls="tp" data-tab="drag">Перетягнути</button>
 <button type="button" class="tab" role="tab" aria-selected="false" aria-controls="tp" data-tab="sort">Сортувати</button>
@@ -511,12 +591,50 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 </div>
 </section>
 
-<!-- 5. DETAILS -->
+<!-- 5. COURSE AND LESSON -->
+<section id="lesson">
+<h2 class="h2">Зі сторінок - <span class="mkr">готове заняття</span></h2>
+<p class="lead">Ведіть урок просто за книгою або зберіть свій курс: сторінки з різних книг, посилання і завдання. Спробуйте скласти урок.</p>
+<div class="lab" data-lab>
+ <div class="lab-build" data-build>
+  <div class="lab-src">
+   <div class="lab-h">Ваші матеріали</div>
+   <div class="src" data-src></div>
+  </div>
+  <div class="lab-plan">
+   <span class="sqv lab-sq" style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 116" width="104" aria-hidden="true"><g transform="rotate(-8 46 56)"><rect x="18" y="14" width="58" height="78" rx="4" fill="#fff" stroke="#111" stroke-width="4"/><rect x="22" y="18" width="50" height="14" fill="#dfe7fb"/><path d="M28 44H64M28 56H56M28 68H62" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/></g><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g></svg></span>
+   <div class="lab-h">А1 за 3 місяці</div>
+   <div class="lab-t">Урок 3. Одяг і кольори</div>
+   <ol class="plan" data-plan aria-live="polite"></ol>
+   <div class="lab-go"><button type="button" class="ybtn" data-start>Почати заняття</button><span data-left></span></div>
+  </div>
+ </div>
+ <div class="lab-run" data-run hidden>
+  <div class="run-top"><button type="button" class="run-x" data-back aria-label="Повернутися до уроку">✕</button><div><b>А1 за 3 місяці</b><small>Урок 3. Одяг і кольори</small></div><i data-bar></i></div>
+  <div class="run-mid"><ol class="run-steps" data-rsteps></ol><div class="run-view" data-view aria-live="polite"></div></div>
+  <div class="run-bot"><span class="lwho">Ваня</span><span class="tools" aria-hidden="true"><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M13.5 7.5l3 3"/></svg>Малювати</span><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h13v18H6z"/><path d="M9 3v18"/><path d="M12.5 8h3.5"/></svg>Словник</span><span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v10l-6 6H5z"/><path d="M13 20v-6h6"/></svg>Нотатка</span></span><span class="nav2"><button type="button" class="arr" data-prev aria-label="Попередній крок">‹</button><span data-cnt></span><button type="button" class="ybtn arr" data-next aria-label="Наступний крок">›</button></span></div>
+ </div>
+ <div class="lab-fin" data-fin hidden><span class="sqv " style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 0 244 240" width="150" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 8C142 26 156 86 152 140L48 140C44 86 58 26 100 8Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M64 111Q79 90 94 111M106 111Q121 90 136 111" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 121H114Q112 136 100 136Q88 136 86 121Z" fill="#7a1f3d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg></span><h3>Заняття завершено</h3><p>Далі - урок 4. Мій дім</p><button type="button" class="btn" data-again>Скласти ще раз</button></div>
+</div>
+</section>
+
+<!-- 5b. AFTER THE LESSON -->
+<section>
+<h2 class="h2">Між заняттями нічого не губиться</h2>
+<div class="bento">
+ <div class="bt sky reveal"><div class="bt-v"><div class="mini rowm"><span class="ava">5А</span><div><b>5А · школа 75</b><small>Урок 3, крок 2</small></div><span class="ymini">Продовжити</span></div><div class="mini rowm"><span class="ava v">В</span><div><b>Ваня</b><small>Англійська А1, стор. 16</small></div><span class="ymini">Продовжити</span></div></div><h3>Кожен на своєму місці</h3><p>Класи й окремі учні в одному списку. У кожного свої відповіді, книги і місце, де ви зупинилися.</p></div>
+ <div class="bt reveal d1"><div class="bt-v"><div class="mini"><small>Сьогодні · Урок 3. Одяг і кольори</small><div class="w">a scarf <span>- шарф</span></div><div class="w">to wear <span>- носити</span></div><div class="w new">a coat <span>- пальто</span></div></div></div><h3>Словник учня</h3><p>Нові слова записуєте просто під час заняття. Вони лишаються в учня, розкладені за уроками.</p></div>
+ <div class="bt blush reveal"><div class="bt-v"><span class="sqv bt-mail" style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 104" width="120" aria-hidden="true"><g transform="rotate(-10 40 52)"><rect x="8" y="30" width="62" height="44" rx="5" fill="#fff" stroke="#111" stroke-width="4"/><path d="M10 34L39 56L68 34" fill="none" stroke="#111" stroke-width="4" stroke-linejoin="round"/></g><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M140 22C112 26 98 46 84 62C74 74 58 76 54 64"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M140 22C112 26 98 46 84 62C74 74 58 76 54 64"/></g></svg></span><div class="mini hw"><b>Домашнє</b><small>Англійська А1, стор. 17, вправи 1-3</small><small>Слова: a scarf, to wear, a coat</small><span class="cp">Скопіювати</span></div></div><h3>Домашнє однією кнопкою</h3><p>Скопіюйте список і надішліть учневі туди, де ви вже спілкуєтеся.</p></div>
+ <div class="bt reveal d1"><div class="bt-v zoomv"><div class="zm"><i class="zs"></i><div class="zp"><i></i><i class="f"></i><i></i><i class="f s"></i></div><span class="zc">показ екрана</span></div></div><h3>Чистий екран для Zoom</h3><p>Сховайте панелі, і учень бачить тільки сторінку. Ваші плани й список учнів у кадр не потрапляють.</p></div>
+</div>
+</section>
+
+<!-- 6. DETAILS -->
 <section>
 <h2 class="h2">Дрібниці, які вчителі помічають одразу</h2>
 <div class="dgrid">
 <div class="surface dcard reveal"><div class="dbox" style="padding:16px"><div style="color:#8a929c">0 &nbsp;I <span class="hand" style="font-size:22px">am</span> Ann. <span class="a-lockico" style="display:inline-block">🔒</span></div><div style="margin-top:10px">1 &nbsp;She <span style="display:inline-block;width:50px;height:18px;border:2px dashed #1f3fb0;border-radius:6px;vertical-align:middle"></span> Kate.</div><span class="a-lock" aria-hidden="true" style="position:absolute;left:40px;top:10px;font-size:20px">👆</span></div><div class="t">Зразок не зачепити</div><div class="d">Якщо перший пункт у книзі вже заповнений як приклад, він таким і залишиться.</div></div>
-<div class="surface dcard reveal"><div class="dbox" style="display:flex;align-items:center;justify-content:center;perspective:600px"><div style="position:relative;width:70px;height:86px"><div style="position:absolute;inset:0;background:#eef2fb;border:1.5px solid #c9d2e3;border-radius:3px"></div><div class="a-page" style="position:absolute;inset:0;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;display:flex;flex-direction:column;gap:6px;padding:10px 8px"><span style="height:4px;background:#d6dbe3"></span><span style="height:4px;background:#d6dbe3;width:70%"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px"></span></div></div><div style="width:70px;height:86px;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;margin-left:2px"></div></div><div class="t">Уся книга поруч</div><div class="d">Оброблена книга лишається у вашому кабінеті: гортайте її сторінка за сторінкою.</div></div>
+<div class="surface dcard reveal"><div class="dbox" style="display:flex;align-items:center;justify-content:center;perspective:600px"><div style="position:relative;width:70px;height:86px"><div style="position:absolute;inset:0;background:#eef2fb;border:1.5px solid #c9d2e3;border-radius:3px"></div><div class="a-page" style="position:absolute;inset:0;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;display:flex;flex-direction:column;gap:6px;padding:10px 8px"><span style="height:4px;background:#d6dbe3"></span><span style="height:4px;background:#d6dbe3;width:70%"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px"></span></div></div><div style="width:70px;height:86px;background:#fff;border:1.5px solid #c9d2e3;border-radius:3px;margin-left:2px"></div></div><div class="t">Бібліотека поруч</div><div class="d">Усі ваші підручники стоять у бібліотеці. Відкрийте потрібний і гортайте сторінка за сторінкою.</div></div>
 <div class="surface dcard reveal d1"><div class="dbox" style="padding:20px 18px"><div style="position:relative;display:flex;justify-content:space-between"><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">am</span><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">is</span><span style="width:30%;text-align:center;padding:6px 0;border:1.5px solid #c9d2e3;border-radius:8px">are</span><span class="a-focus" aria-hidden="true" style="position:absolute;top:-4px;width:32%;height:calc(100% + 8px);margin-left:-1%;border:3px solid #1f3fb0;border-radius:10px"></span></div><div style="margin-top:14px;font-size:13px;color:#6b7480"><span style="border:1.5px solid #c3c9d1;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-size:12px">Tab</span> &nbsp;<span style="border:1.5px solid #c3c9d1;border-bottom-width:3px;border-radius:5px;padding:1px 7px;font-size:12px">Enter</span></div></div><div class="t">Можна без мишки</div><div class="d">Оберіть слово, потім пропуск. Усе працює з клавіатури.</div></div>
 <div class="surface dcard reveal d2"><div class="dbox" style="display:flex;align-items:center;justify-content:center"><div class="a-dev" style="width:150px;height:96px;border:5px solid #1b2430;border-radius:6px;display:flex;flex-direction:column;gap:5px;padding:8px;background:#fff"><span style="height:4px;background:#d6dbe3"></span><span style="height:10px;border:1.5px dashed #1f3fb0;border-radius:3px;width:60%"></span><span style="height:4px;background:#d6dbe3;width:80%"></span></div></div><div class="t">Ноутбук або планшет</div><div class="d">Працює в браузері на ноутбуці або планшеті.</div></div>
 </div>
@@ -528,13 +646,13 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <div class="split">
 <div class="reveal">
 <h2 class="h2">Каламар не вигадує відповідей</h2>
-<p style="margin:18px 0 0;font-size:18px;line-height:1.6;max-width:560px" class="muted">Він перевіряє лише те, що видно на самій сторінці. Вправи на аудіювання лишаються інтерактивними, але без перевірки: відповіді там в аудіо, а не на папері.</p>
+<p style="margin:18px 0 0;font-size:18px;line-height:1.6;max-width:560px" class="muted">Він ставить поля і зберігає все, що в них написали. Чи правильно, вирішуєте ви: жодних вигаданих ключів і автоматичних оцінок.</p>
 </div>
 <div>
 <div class="paper honest-paper reveal d1" style="position:relative;max-width:460px;margin:0 auto;padding:24px 26px;font-size:15px">
 <span class="m m-honest" style="left: -58px; bottom: -44px"><svg aria-hidden="true" class="" viewBox="0 0 200 240" width="92" height="110" style="transform: rotate(-6deg); filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 138 C148 170 136 190 150 214"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="111" r="8.5" fill="#111111"></circle><circle cx="122" cy="111" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="108" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="108" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><path d="M50 112 C46 50 154 50 150 112" fill="none" stroke="#111111" stroke-width="9" stroke-linecap="round"></path><rect x="36" y="100" width="22" height="34" rx="9" fill="#ffd43b" stroke="#111111" stroke-width="3"></rect><rect x="142" y="100" width="22" height="34" rx="9" fill="#ffd43b" stroke="#111111" stroke-width="3"></rect><text x="168" y="44" font-size="34" fill="#111111" font-family="serif">♪</text><text x="14" y="64" font-size="26" fill="#111111" font-family="serif">♫</text></svg></span>
-<div style="position:relative"><b style="font-weight:500">Ex. 3</b> Circle the correct word.<div style="margin-top:6px">She <span style="border:2.5px solid #1f3fb0;border-radius:999px;padding:0 7px;color:#1f3fb0">is</span> / are my sister.</div><span class="a-stamp hand" aria-hidden="true" style="position:absolute;right:4px;top:-4px;font-size:28px;color:#2b8a3e;border:3px solid #2b8a3e;border-radius:10px;padding:0 10px;background:#fff">✓ вірно</span></div>
-<div style="position:relative;margin-top:22px;padding-top:18px;border-top:1px dashed #d6dbe3"><b style="font-weight:500">Ex. 4</b> 🎧 Listen and tick.<div style="margin-top:6px;display:flex;flex-wrap:wrap;gap:6px 14px"><span>☐ a bus</span><span><span style="color:#1f3fb0">☑</span> a train</span><span>☐ a car</span></div><span class="a-soft" style="position:absolute;right:0;top:16px;background:#f1f3f6;color:#5b6270;font-size:12px;padding:4px 10px;border-radius:12px">без перевірки</span></div>
+<div style="position:relative"><b style="font-weight:500">Ex. 3</b> Circle the correct word.<div style="margin-top:6px">She <span style="border:2.5px solid #1f3fb0;border-radius:999px;padding:0 7px;color:#1f3fb0">is</span> / are my sister.</div><span class="a-soft" style="position:absolute;right:0;top:0;background:#f1f3f6;color:#5b6270;font-size:12px;padding:4px 10px;border-radius:12px">збережено</span></div>
+<div style="position:relative;margin-top:22px;padding-top:18px;border-top:1px dashed #d6dbe3"><b style="font-weight:500">Ex. 4</b> Write about you.<div style="margin-top:6px">Where are you from? <span class="hand" style="font-size:24px;line-height:1;color:#1f3fb0">I'm from Lviv.</span></div><span class="hand hsay" style="position:absolute;right:-6px;bottom:-34px;font-weight:700;font-size:25px;line-height:1;background:#ffe14d;padding:4px 12px 6px;transform:rotate(-4deg);box-shadow:0 6px 12px rgba(60,50,10,.18)">перевіряєте ви</span></div>
 </div>
 </div>
 </div>
@@ -545,19 +663,22 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
 <!-- 8. FAQ -->
 <section id="faq">
 <h2 class="h2">Питання</h2>
-<div class="faq">
+<div class="faqw"><div class="faq">
 <details class="surface"><summary>Які підручники підходять?</summary><p>Друковані підручники у PDF з чіткими вправами. Найкраще працює з курсами для початківців.</p></details>
 <details class="surface"><summary>Як Каламар знаходить вправи?</summary><p>Розпізнавання робить модель штучного інтелекту. Вона може помилитися, тому перегляньте сторінку перед уроком: ви бачите все, що знайшов Каламар.</p></details>
 <details class="surface"><summary>Де зберігаються мої сторінки?</summary><p>У вашому кабінеті, тільки для вас. Ми не надаємо й не поширюємо підручники.</p></details>
-<details class="surface"><summary>Скільки це коштує?</summary><p>Половина першого підручника безкоштовно: після реєстрації ви можете оживити один підручник повністю. Далі книги купуються пакетами від $9: <a href="pricing/">подивитися тарифи</a>.</p></details>
+<details class="surface"><summary>Каламар перевіряє відповіді?</summary><p>Ні. Він зберігає відповіді кожного учня чи класу, а правильність перевіряєте ви.</p></details>
+<details class="surface"><summary>Можна поєднати кілька підручників?</summary><p>Так. У курс можна додати сторінки з будь-яких ваших книг, а ще посилання і власні завдання.</p></details>
+<details class="surface"><summary>Чи потрібен учневі кабінет?</summary><p>Ні. Заняття ведете ви: на екрані в класі або через показ екрана онлайн.</p></details>
+<details class="surface"><summary>Скільки це коштує?</summary><p>Половина першого підручника безкоштовна після реєстрації. Далі тариф: від $4,17 на місяць при оплаті за рік або $6 щомісяця. <a href="pricing/">Подивитися тарифи</a>.</p></details>
 <details class="surface"><summary>Які мови?</summary><p>Англійська, польська, французька, іспанська.</p></details>
 <details class="surface"><summary>Скільки чекати?</summary><p>Зазвичай 1-2 хвилини на сторінку.</p></details>
-</div>
+</div><div class="faq-sq"><span class="sqv " style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 146" width="190" aria-hidden="true"><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 8C142 26 156 86 152 140L48 140C44 86 58 26 100 8Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><ellipse cx="80" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="88" cy="106" r="8.5" fill="#111"/><circle cx="90.5" cy="103" r="2.5" fill="#fff"/><ellipse cx="120" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="128" cy="106" r="8.5" fill="#111"/><circle cx="130.5" cy="103" r="2.5" fill="#fff"/><path d="M64 80Q76 72 90 78M110 74Q124 64 138 72" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 133Q97 129 101 132T110 131" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="hand">хм, гарне питання</span></div></div>
 </section>
 
 <!-- 9. FINAL -->
 <section class="final" id="final">
-<span class="m-final"><svg aria-hidden="true" class="a-sq" viewBox="0 0 200 240" width="140" height="168" style="; filter: drop-shadow(0 10px 14px rgba(40,20,30,0.22)); overflow: visible"><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ffffff" stroke="#ffffff" stroke-width="24" stroke-linejoin="round"></path><g fill="none" stroke="#ffffff" stroke-width="35" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><g fill="none" stroke="#111111" stroke-width="21" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><g fill="none" stroke="#ff8fb1" stroke-width="13" stroke-linecap="round"><path d="M60 138 C52 170 64 190 50 214"></path><path d="M80 140 C76 176 88 196 78 224"></path><path d="M100 140 C100 178 108 200 100 228"></path><path d="M120 140 C124 176 112 196 122 224"></path><path d="M140 132 C178 122 184 84 166 66"></path></g><path d="M52 58 L22 46 L48 98 Z M148 58 L178 46 L152 98 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><path d="M100 8 C142 26 156 86 152 140 L48 140 C44 86 58 26 100 8 Z" fill="#ff8fb1" stroke="#111111" stroke-width="5" stroke-linejoin="round"></path><g class="blink" style="transform-origin: 100px 108px"><ellipse cx="80" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><ellipse cx="120" cy="108" rx="17" ry="19" fill="#fff" stroke="#111111" stroke-width="3"></ellipse><circle cx="82" cy="114" r="8.5" fill="#111111"></circle><circle cx="122" cy="114" r="8.5" fill="#111111"></circle><circle cx="84.5" cy="111" r="2.5" fill="#fff"></circle><circle cx="124.5" cy="111" r="2.5" fill="#fff"></circle></g><path d="M90 133 C96 139 104 139 110 133" fill="none" stroke="#111111" stroke-width="4" stroke-linecap="round"></path><g transform="rotate(35 168 60)"><rect x="160" y="10" width="16" height="62" rx="4" fill="#ffd43b" stroke="#111111" stroke-width="3"></rect><path d="M160 72 L168 92 L176 72 Z" fill="#f4e2c4" stroke="#111111" stroke-width="3" stroke-linejoin="round"></path><path d="M165.5 85 L168 92 L170.5 85 Z" fill="#1f3fb0"></path></g></svg></span>
+<span class="m-final"><span class="sqv a-sq" style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 0 244 240" width="210" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 8C142 26 156 86 152 140L48 140C44 86 58 26 100 8Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M64 111Q79 90 94 111M106 111Q121 90 136 111" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 121H114Q112 136 100 136Q88 136 86 121Z" fill="#7a1f3d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg></span></span>
 <h2 class="h2" style="max-width:760px">Половина першої книги - за наш рахунок.</h2>
 <p class="muted" style="margin:16px 0 0;max-width:560px;font-size:19px;line-height:1.5">Візьміть підручник, з яким працюєте зараз, і подивіться, як він оживе.</p>
 <div class="zone hz" data-zone>
@@ -566,7 +687,7 @@ h1.h1{margin:0;font-size: 50px; line-height: 1.06; font-weight: 800; letter-spac
   <div class="hz-sub"><span class="t-desk">або перетягніть PDF підручника сюди</span><span class="t-touch">PDF підручника з телефона, хмари або пошти</span></div>
  </div>
  <div class="z-done" hidden>
-  <div class="zone-t">Підручник «<span data-fname></span>» прийнято</div>
+  <div class="zone-t">Підручник "<span data-fname></span>" прийнято</div>
   <a class="btn" data-app href="#" style="margin-top:14px">Продовжити →</a>
  </div>
 </div>
@@ -673,7 +794,7 @@ const APP_URL = 'login/';
       }));
       requestAnimationFrame(draw);
     }
-    const api = { score: () => Object.keys(correct).filter((k) => st.conn[k] === correct[k]).length, reset: () => { st.left = null; st.conn = {}; render(); }, draw };
+    const api = { score: () => Object.keys(correct).filter((k) => st.conn[k]).length, reset: () => { st.left = null; st.conn = {}; render(); }, draw };
     matches.push(api); render(); return api;
   }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => matches.forEach((m) => m.draw()), 80); });
@@ -702,19 +823,19 @@ const APP_URL = 'login/';
   function dropCarry() { $$('.wc', cur).forEach((g) => g.remove()); $$('.wc.lift', book).forEach((c) => c.classList.remove('lift')); }
   function bump(el, t) { if (el.textContent !== t) { el.textContent = t; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); } }
   function score() {
-    const c = { 1: Object.keys(OK.g).filter((k) => B.g[k] === OK.g[k]).length, 2: Object.keys(OK.tf).filter((k) => B.tf[k] === OK.tf[k]).length, 3: Object.keys(OK.ln).filter((k) => B.ln[k] && B.ln[k].m === OK.ln[k]).length, 4: B.txt.trim() ? 1 : 0 };
+    const c = { 1: Object.keys(OK.g).filter((k) => B.g[k]).length, 2: Object.keys(OK.tf).filter((k) => B.tf[k]).length, 3: Object.keys(OK.ln).filter((k) => B.ln[k]).length, 4: B.txt.trim() ? 1 : 0 };
     return c;
   }
   function render() {
     const c = score(), t = { 1: 2, 2: 3, 3: 3, 4: 1 }, used = Object.values(B.g);
-    Object.keys(OK.g).forEach((g) => { const e = gapEl(g), v = B.g[g]; e.textContent = v || ''; e.classList.toggle('on', !!v && v === OK.g[g]); e.classList.toggle('bad', !!v && v !== OK.g[g]); });
+    Object.keys(OK.g).forEach((g) => { const e = gapEl(g), v = B.g[g]; e.textContent = v || ''; e.classList.toggle('on', !!v); });
     $$('.wc[data-w]', book).forEach((ch) => { ch.classList.toggle('used', used.indexOf(ch.dataset.w) >= 0); ch.classList.toggle('sel', selW === ch.dataset.w); });
     $$('.tb', book).forEach((b) => { const on = B.tf[b.dataset.r] === b.dataset.v; b.setAttribute('aria-pressed', on); const col = B.tf['by' + b.dataset.r] === 'cur' ? PINK : INKC; if (on && !b.firstChild) b.innerHTML = '<svg viewBox="0 0 20 20"><path d="M3 11 8 16 18 3" fill="none" stroke="' + col + '" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; if (!on) b.innerHTML = ''; });
     $$('.ml', book).forEach((m) => m.classList.toggle('sel', selL === m.dataset.l));
     if (fld.value !== B.txt) fld.value = B.txt;
-    $$('[data-pp]', book).forEach((e) => { const x = e.dataset.pp; bump(e, (c[x] === t[x] ? '✓ ' : '') + c[x] + '/' + t[x]); e.classList.toggle('ok', c[x] === t[x]); });
+    $$('[data-pp]', book).forEach((e) => { const x = e.dataset.pp; bump(e, c[x] + '/' + t[x]); e.classList.toggle('ok', c[x] === t[x]); });
     const n = c[1] + c[2] + c[3] + c[4];
-    $('[data-done]').textContent = 'Виконано ' + n + ' з 9'; $('[data-trk]').style.width = Math.round(n / 9 * 100) + '%';
+    $('[data-done]').textContent = 'Заповнено ' + n + ' з 9'; $('[data-trk]').style.width = Math.round(n / 9 * 100) + '%';
     const all = n === 9; stage.classList.toggle('done', all); heroRoot.classList.toggle('done', all); heroRoot.classList.toggle('you-done', all && mode !== 'loop');
   }
   function linkPath(l, m) {
@@ -827,20 +948,20 @@ const APP_URL = 'login/';
     $('[data-tnote]').textContent = TABS[T.tab].note; $('[data-ttext]').textContent = TABS[T.tab].text;
     if (flip && !reduce) { tp.classList.remove('flip'); void tp.offsetWidth; tp.classList.add('flip'); }
     if (T.tab === 'drag') {
-      const used = Object.values(T.d), done = Object.keys(D_OK).filter((k) => T.d[k] === D_OK[k]).length, hint = !T.dSel && used.length === 0;
+      const used = Object.values(T.d), done = Object.keys(D_OK).filter((k) => T.d[k]).length, hint = !T.dSel && used.length === 0;
       const B = [{ id: 'b1', who: 'Tom' }, { id: 'b2', who: 'Ann', text: "Hi, Tom! I'm Ann. I'm new." }, { id: 'b3', who: 'Tom' }, { id: 'b4', who: 'Ann, after class' }];
-      tp.innerHTML = head('Unit 1 · First day', 'Виконано # з', done, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 2 Complete the comic.</h3><div class="comic">' +
-        B.map((b) => { const v = T.d[b.id]; return '<div class="cb"><div class="who">' + b.who + '</div>' + (b.text ? '<div style="margin-top:4px">' + esc(b.text) + '</div>' : '<button type="button" class="gap' + (v ? (v === D_OK[b.id] ? ' ok' : ' bad') : '') + (hint && b.id === 'b1' ? ' hint' : '') + '" data-drop="comic" data-id="' + b.id + '" aria-label="Пропуск">' + esc(v || '') + '</button>') + '</div>'; }).join('') +
+      tp.innerHTML = head('Unit 1 · First day', 'Заповнено # з', done, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 2 Complete the comic.</h3><div class="comic">' +
+        B.map((b) => { const v = T.d[b.id]; return '<div class="cb"><div class="who">' + b.who + '</div>' + (b.text ? '<div style="margin-top:4px">' + esc(b.text) + '</div>' : '<button type="button" class="gap' + (v ? ' ok' : '') + (hint && b.id === 'b1' ? ' hint' : '') + '" data-drop="comic" data-id="' + b.id + '" aria-label="Пропуск">' + esc(v || '') + '</button>') + '</div>'; }).join('') +
         '</div><div class="chips" data-chips="comic"></div>';
       const P = ['Nice to meet you!', 'See you later!', 'Good morning!'], box = $('[data-chips="comic"]', tp);
       box.innerHTML = P.map((p, i) => chipHTML(p, (used.indexOf(p) >= 0 ? 'used' : T.dSel === p ? 'on' : '') + (hint && i === 2 ? ' hint' : ''))).join('');
       $$('.chip', box).forEach((c, i) => draggable(c, 'comic', P[i], () => { T.dSel = T.dSel === P[i] ? null : P[i]; renderTab(); }));
       $$('[data-drop="comic"]', tp).forEach((g) => g.addEventListener('click', () => { if (T.dSel) groups.comic(g.dataset.id, T.dSel); }));
     } else if (T.tab === 'sort') {
-      const done = Object.keys(T.s).filter((k) => S_OK[k] === T.s[k]).length, hint = !T.sSel && !Object.keys(T.s).length;
+      const done = Object.keys(T.s).length, hint = !T.sSel && !Object.keys(T.s).length;
       const left = Object.keys(S_OK).filter((k) => !T.s[k]);
       tp.innerHTML = head('Lekcja 3 · Na targu', 'Wykonano # z', done, '4', 'Польська · A1') + '<h3 class="ex">Ćw. 2 Posortuj słowa.</h3><div class="chips" data-chips="sort" style="min-height:42px"></div><div class="sort-cols' + (T.sSel ? ' armed' : '') + '">' +
-        ['owoce', 'warzywa'].map((c) => '<button type="button" class="scol" data-drop="sort" data-id="' + c + '"><span class="l">' + c + '</span><span class="v">' + (Object.keys(T.s).filter((k) => T.s[k] === c).map((k) => esc(k) + (S_OK[k] === c ? '' : ' ✗')).join(', ') || '&nbsp;') + '</span></button>').join('') + '</div>' +
+        ['owoce', 'warzywa'].map((c) => '<button type="button" class="scol" data-drop="sort" data-id="' + c + '"><span class="l">' + c + '</span><span class="v">' + (Object.keys(T.s).filter((k) => T.s[k] === c).map((k) => esc(k)).join(', ') || '&nbsp;') + '</span></button>').join('') + '</div>' +
         (left.length ? '' : '<button type="button" class="linkbtn" data-sreset style="color:#6b7480;font-size:13px;margin-top:8px">Почати знову</button>');
       const box = $('[data-chips="sort"]', tp);
       box.innerHTML = left.map((k, i) => chipHTML(k, (T.sSel === k ? 'on' : '') + (hint && i === 0 ? ' hint' : ''))).join('');
@@ -848,7 +969,7 @@ const APP_URL = 'login/';
       $$('[data-drop="sort"]', tp).forEach((c) => c.addEventListener('click', () => { if (T.sSel) groups.sort(c.dataset.id, T.sSel); }));
       const r = $('[data-sreset]', tp); if (r) r.addEventListener('click', () => { T.s = {}; renderTab(); });
     } else if (T.tab === 'choose') {
-      const done = VF.filter((r) => T.vf[r.id] === r.ok).length;
+      const done = VF.filter((r) => T.vf[r.id]).length;
       tp.innerHTML = head('Lección 1 · Me presento', 'Completado # de', done, '3', 'Іспанська · A1') +
         '<p style="margin:12px 0 0;font-size:15px;line-height:1.6;background:#f6f3ea;padding:10px 12px;border-radius:8px">¡Hola! Me llamo Ana. Tengo doce años. Soy de Sevilla y tengo un gato.</p><h3 class="ex">Ej. 3 ¿Verdadero o falso? Marca con ✓.</h3>' +
         '<div class="vf"><span></span><span style="text-align:center;font-size:12px;color:#6b7480">V</span><span style="text-align:center;font-size:12px;color:#6b7480">F</span>' +
@@ -859,10 +980,10 @@ const APP_URL = 'login/';
       tp.innerHTML = head('Unité 2 · Chez moi', 'Terminé # sur', done, '2', 'Французька · A1') + '<h3 class="ex">Ex. 4 Décris ta chambre.</h3>' +
         '<div class="wl" style="color:#8a929c"><span>0</span><span style="flex:1;border-bottom:1.5px dotted #c3c9d1"><span class="hand" style="font-size:26px">Dans ma chambre, il y a un lit.</span></span><span aria-label="Зразок, не змінюється">🔒</span></div>' +
         '<label class="wl">1 Il y a<input data-fr="fr1" autocomplete="off" placeholder="..." class="' + (done ? '' : 'hint') + '"></label><label class="wl">2 Ma chambre est<input data-fr="fr2" autocomplete="off" placeholder="..."></label>' +
-        '<p style="margin:14px 0 0;font-size:13px;color:#6b7480">Відкрита відповідь: Каламар не вигадує правильний варіант, він лише фіксує, що рядок заповнено.</p>';
+        '<p style="margin:14px 0 0;font-size:13px;color:#6b7480">Каламар зберігає те, що написано. Чи правильно - вирішуєте ви.</p>';
       $$('[data-fr]', tp).forEach((i) => { i.value = T[i.dataset.fr]; i.addEventListener('input', () => { T[i.dataset.fr] = i.value; i.classList.remove('hint'); const n = (T.fr1.trim() ? 1 : 0) + (T.fr2.trim() ? 1 : 0); $('.meta b span', tp).textContent = n; }); });
     } else {
-      tp.innerHTML = head('Unit 5 · Things', 'Виконано # з', 0, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 1 Match the words and the pictures.</h3><div class="match" data-match="tab"></div>';
+      tp.innerHTML = head('Unit 5 · Things', 'Заповнено # з', 0, '3', 'Англійська · A2') + '<h3 class="ex">Ex. 1 Match the words and the pictures.</h3><div class="match" data-match="tab"></div>';
       cm = makeMatch($('[data-match="tab"]', tp), [{ id: 'c1', label: 'apple' }, { id: 'c2', label: 'bike' }, { id: 'c3', label: 'cat' }], [{ id: 'p1', label: '🐱', aria: 'кіт', big: true }, { id: 'p2', label: '🍎', aria: 'яблуко', big: true }, { id: 'p3', label: '🚲', aria: 'велосипед', big: true }], { c1: 'p2', c2: 'p3', c3: 'p1' }, () => { $('.meta b span', tp).textContent = cm.score(); });
     }
   }
@@ -872,6 +993,54 @@ const APP_URL = 'login/';
     const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
   });
   renderTab();
+
+  /* ---------- build a lesson, then run it ---------- */
+  (function () {
+    const lab = $('[data-lab]'); if (!lab) return;
+    const page = (c) => '<span class="pv p" style="background:' + c + '"><span><i></i><i class="f"></i><i style="width:80%"></i></span></span>';
+    const M = [
+      { id: 'a', t: 'Сторінка 16', s: 'Англійська А1', v: page('#dcefff') },
+      { id: 'b', t: 'Сторінка 10', s: 'Граматика крок за кроком', v: page('#ffe3ea') },
+      { id: 'c', t: 'Пісня для розминки', s: 'посилання на відео', v: '<span class="pv l"><svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span>' },
+      { id: 'd', t: 'Діалог у парах', s: 'ваше завдання', v: '<span class="pv t">What are you wearing?</span>' },
+    ];
+    const by = (id) => M.find((m) => m.id === id);
+    const gap = (a, id, b) => '<label>' + a + '<input autocomplete="off" data-ans="' + id + '" aria-label="' + a + ' ... ' + b + '">' + b + '</label>';
+    const V = {
+      a: () => '<div class="rp"><div class="rh"><b>Lesson 5</b>Clothes and colours<em>16</em></div><div class="rb"><p>1. Write is or are.</p>' + gap('My jacket', 'a1', 'blue.') + gap('These shoes', 'a2', 'new.') + gap('Her scarf', 'a3', 'long.') + '</div></div>',
+      b: () => '<div class="rp"><div class="rh" style="background:#dcefff"><b>Unit 3</b>is / are<em>10</em></div><div class="rb"><p>2. Complete the questions.</p>' + gap('What colour', 'b1', 'your coat?') + gap('Where', 'b2', 'my gloves?') + '</div></div>',
+      c: () => '<div class="rp link"><span class="play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><h4>Пісня для розминки</h4><p>Посилання відкриється поруч, а урок лишиться на місці.</p></div>',
+      d: () => '<div class="rp task"><h4>Діалог у парах</h4><p>Розкажіть одне одному, що на вас сьогодні: колір, річ, чи нова вона.</p></div>',
+    };
+    let plan = ['a', 'c'], cur = 0, last = null; const ans = {};
+    const bd = $('[data-build]', lab), run = $('[data-run]', lab), fin = $('[data-fin]', lab);
+    const word = (n) => (n === 1 ? 'крок' : n > 1 && n < 5 ? 'кроки' : 'кроків');
+    function build() {
+      $('[data-src]', lab).innerHTML = M.map((m) => '<button type="button" class="sc" data-add="' + m.id + '"' + (plan.includes(m.id) ? ' disabled' : '') + '>' + m.v + '<span><b>' + m.t + '</b><small>' + (plan.includes(m.id) ? 'уже в уроці' : m.s) + '</small></span></button>').join('');
+      $('[data-plan]', lab).innerHTML = plan.map((id, i) => '<li class="' + (id === last ? 'in' : '') + '"><span class="num">' + (i + 1) + '</span><span><b>' + by(id).t + '</b><small>' + by(id).s + '</small></span><button type="button" class="rm" data-rm="' + id + '" aria-label="Прибрати: ' + by(id).t + '">✕</button></li>').join('') + (plan.length < M.length ? '<li class="ph">' + (plan.length ? 'Натисніть на матеріал, щоб додати крок' : 'Додайте перший крок') + '</li>' : '');
+      $('[data-start]', lab).disabled = !plan.length; $('[data-left]', lab).textContent = plan.length ? plan.length + ' ' + word(plan.length) + ' в уроці' : 'Урок порожній'; last = null;
+    }
+    function show(w) { bd.hidden = w !== 'b'; run.hidden = w !== 'r'; fin.hidden = w !== 'f'; }
+    function step() {
+      const id = plan[cur];
+      $('[data-rsteps]', lab).innerHTML = plan.map((p, i) => '<li class="' + (i === cur ? 'on' : i < cur ? 'ok' : '') + '"><span class="num">' + (i < cur ? '✓' : i + 1) + '</span><span><b>' + by(p).t + '</b><small>' + by(p).s + '</small></span></li>').join('');
+      $('[data-view]', lab).innerHTML = V[id]();
+      $$('[data-ans]', lab).forEach((i) => { i.value = ans[i.dataset.ans] || ''; i.addEventListener('input', () => (ans[i.dataset.ans] = i.value)); });
+      $('[data-cnt]', lab).textContent = 'Крок ' + (cur + 1) + ' з ' + plan.length; $('[data-prev]', lab).disabled = cur === 0;
+      $('[data-bar]', lab).style.width = (cur + 1) / plan.length * 100 + '%';
+    }
+    lab.addEventListener('click', (e) => {
+      const q = (s) => e.target.closest(s); let b;
+      if ((b = q('[data-add]'))) { last = b.dataset.add; plan.push(last); build(); const n = $('.sc:not(:disabled)', lab); (n || $('[data-start]', lab)).focus({ preventScroll: true }); }
+      else if ((b = q('[data-rm]'))) { plan = plan.filter((x) => x !== b.dataset.rm); build(); }
+      else if (q('[data-start]')) { cur = 0; show('r'); step(); }
+      else if (q('[data-back]')) show('b');
+      else if (q('[data-prev]')) { cur--; step(); }
+      else if (q('[data-next]')) { if (cur < plan.length - 1) { cur++; step(); } else show('f'); }
+      else if (q('[data-again]')) { plan = ['a', 'c']; build(); show('b'); }
+    });
+    build();
+  })();
 
   /* ---------- reveal on scroll + sticky CTA ---------- */
   if ('IntersectionObserver' in window && !reduce) {
