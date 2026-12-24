@@ -613,6 +613,12 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 .co-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.co-l li{background:rgba(255,255,255,.55);border-radius:14px;padding:12px 16px 13px;margin-bottom:20px}.co-l li.on{background:#fff;border-radius:14px 14px 0 0;margin-bottom:0;padding-bottom:33px}.co-l small,.co-l span{display:block;font-size:14px;color:#444b55}.co-l b{display:block;font-weight:700;font-size:17px;margin:2px 0}.co-l .on span{color:var(--pen);font-weight:500}
 @media (max-width:980px){.facts{grid-template-columns:1fr 1fr}.facts>div:nth-child(3){border-left:0}.facts>div:nth-child(n+3){border-top:1px solid var(--line)}.course{grid-template-columns:1fr;gap:0}.co-h{padding-bottom:14px}}
 @media (max-width:680px){.facts>div{padding:18px 16px 20px}.facts b{font-size:34px}.facts span{font-size:15px;margin-top:7px}.ba-c h3 em{font-size:36px}.course{padding:20px 16px 0}.co-l{grid-template-columns:1fr;gap:8px}.co-l li,.co-l li.on{margin:0;padding:10px 14px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-radius:12px}.co-l li.on{border-radius:12px 12px 0 0;padding-bottom:16px}.co-l b{font-size:15.5px;margin:0}.co-l .on span{font-size:0}.co-l .on span::after{content:"Складіть ↓";font-size:14px}}
+.zoomp-v.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding-bottom:34px}
+.duo .zw{position:relative;width:auto;min-width:0;margin:0}.duo .zw-l{white-space:nowrap}
+.zw-p{font-size:13px;color:#5a626d}.zc.old{background:#444b55}
+.stray{position:absolute;font:700 26px/1 Caveat,cursive;color:#c22a55}
+@media(max-width:1100px){.zoomp:has(.duo){grid-template-columns:1fr}}
+@media(max-width:520px){.zoomp-v.duo{grid-template-columns:1fr;padding-bottom:22px}}
 </style>
 </head>
 <body>
@@ -702,16 +708,16 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 <section>
 <h2 class="h2">Знайомо?</h2>
 <div class="zoomp reveal">
- <div class="zoomp-t"><div class="when">урок онлайн</div><p class="big">Ви показуєте PDF у Zoom, а учень просто дивиться.</p>
- <div class="ans"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> сторінка заповнюється в учня на очах. Він відповідає, ви вписуєте, перетягуєте слова і з'єднуєте пари.</span></div></div>
- <div class="zoomp-v" aria-hidden="true">
-  <div class="zw"><span class="zc">показ екрана</span><div class="zw-l">1 &nbsp;She <span class="zf">is</span> from Porto.</div><div class="zw-l">2 &nbsp;They <span class="zf">are</span> my friends.</div><div class="zw-l">3 &nbsp;I <span class="zf e"></span> a student.</div></div>
-  <div class="zsay">Three: I am!</div><span class="zface">В</span>
+ <div class="zoomp-t"><div class="when">урок онлайн</div><p class="big">Гортаєте PDF у Zoom, а позначки з минулої сторінки лишаються на екрані.</p>
+ <div class="ans"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відповідь стоїть у своєму полі й зберігається разом зі сторінкою.</span></div></div>
+ <div class="zoomp-v duo" aria-hidden="true">
+  <div class="zw"><span class="zc old">PDF у Zoom</span><div class="zw-p">сторінка 17</div><div class="zw-l">1 &nbsp;We ____ at home.</div><div class="zw-l">2 &nbsp;He ____ a doctor.</div><div class="zw-l">3 &nbsp;You ____ late.</div><span class="stray" style="left:47%;top:46px">is</span><span class="stray" style="left:64%;top:91px">are</span><span class="stray" style="left:22%;top:128px">am</span></div>
+  <div class="zw"><span class="zc">Каламар</span><div class="zw-p">сторінка 17</div><div class="zw-l">1 &nbsp;We <span class="zf">are</span> at home.</div><div class="zw-l">2 &nbsp;He <span class="zf">is</span> a doctor.</div><div class="zw-l">3 &nbsp;You <span class="zf">are</span> late.</div></div>
  </div>
 </div>
 <div class="cards3">
-<div class="surface pain reveal lil"><div class="when">понеділок, 18:10</div><p>Пишете поверх PDF, гортаєте сторінку, а позначки лишаються на місці.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відповідь стоїть у своєму полі й зберігається разом зі сторінкою.</span></div></div>
-<div class="surface pain reveal d1 sky"><div class="when">вівторок, 8:30</div><p>2 підручники, відео і завдання в чаті. 5 вкладок ще до початку уроку.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> усе стоїть в 1 уроці по порядку, а ви лише натискаєте "Далі".</span></div></div>
+<div class="surface pain reveal lil"><div class="when">понеділок, 18:10</div><p>Ви показуєте PDF у Zoom, а учень просто дивиться.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> він відповідає, а сторінка заповнюється в нього на очах.</span></div></div>
+<div class="surface pain reveal d1 sky"><div class="when">вівторок, 8:30</div><p>10 учнів - це 10 окремих дощок. І&nbsp;кожну треба наповнити.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> не потрібна окрема дошка на кожного учня. 1 підручник на всіх, а відповіді в кожного свої.</span></div></div>
 <div class="surface pain reveal d2 blush"><div class="when">середа, 17:00</div><p>"На якій сторінці ми зупинилися?" - питає учень. Ви теж не пам'ятаєте.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відкриваєте учня, натискаєте "Продовжити" і ведете далі з того ж місця.</span></div></div>
 </div>
 </section>
