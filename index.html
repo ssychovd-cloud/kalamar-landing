@@ -593,6 +593,21 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 .fin-go{width:100%;flex-direction:column}.fin-go .btn{width:100%}}
 @media (max-width:760px){.bento{grid-template-columns:1fr}.bt.wide{grid-template-columns:minmax(0,1fr)}}
 .run-bot .arr[data-next]{background:var(--marker)}.run-bot .arr[data-next]:hover{background:var(--marker-h)}.run-end span{margin-left:-4px}
+
+/* ---------- 24.12, second pass: simpler, own course on the first screen ---------- */
+.hero{padding:6px 0 64px}.ssteps[hidden]{display:none!important}.after{display:none!important}
+.cstrip{position:relative;z-index:2;display:flex;align-items:center;gap:16px;margin-top:16px;padding:12px 16px 12px 14px;background:#fff;border:1px solid var(--line);border-radius:16px;color:#111;text-decoration:none;transition:background .2s}.cstrip:hover{background:#fffbe3}
+.cs-r{display:flex}.cp{width:36px;height:44px;border-radius:6px;border:1px solid var(--line);background:linear-gradient(var(--c) 10px,#fff 10px);padding:15px 5px 0;margin-left:-8px;box-shadow:-2px 0 0 #fff;display:block}.cp:first-child{margin-left:0}.cp u{display:block;height:3px;border-radius:2px;background:#d6dbe3;margin-bottom:4px}.cp u.f{height:6px;background:rgba(31,63,176,.22)}.cp.ln,.cp.tk{display:grid;place-items:center;padding:0;background:var(--pen-soft);color:var(--pen)}.cp.tk{background:var(--green);color:#1f5f2c}
+.cs-t{flex:1;min-width:0}.cs-t b{display:block;font-weight:700;font-size:17px}.cs-t small{display:block;font-size:14.5px;color:var(--muted);margin-top:1px}.cs-a{display:flex;align-items:center;gap:6px;color:var(--pen);font-weight:500;font-size:15px;white-space:nowrap}
+.lab-build{grid-template-columns:1fr 1fr}.lab-src{order:0;border-left:0;border-right:1px solid var(--line)}
+.lst{display:flex;align-items:center;gap:12px;min-height:32px}.lst i{flex:none;width:30px;height:30px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:700 15px/1 Rubik,sans-serif}.lst b{font-weight:700;font-size:19px;letter-spacing:-.01em}
+.src{grid-template-columns:1fr;gap:10px;margin-top:18px;align-content:start}.sc{flex-direction:row;align-items:center;gap:14px;min-height:78px;padding:10px 12px;cursor:pointer}.sc[draggable]{cursor:grab}.sc>span:nth-child(2){flex:1;min-width:0}.sc:disabled{opacity:1;background:var(--stage);border-color:transparent}.sc:disabled .mt,.sc:disabled b,.sc:disabled small{opacity:.5}
+.add{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--fill);font-weight:500;font-size:15px;white-space:nowrap}.sc:not(:disabled):hover .add{background:var(--marker)}.sc:disabled .add{background:none;color:#1f5f2c}
+.zone-l.over{border:1px dashed var(--pen);background:var(--pen-soft)}.zone-l.over .ph{border-color:var(--pen);color:var(--pen)}
+.bento{display:block}.bt.wide{border-radius:20px 20px 0 0}.mem3{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-top:0;border-radius:0 0 20px 20px}.mem3>div{padding:26px;border-left:1px solid var(--line)}.mem3>div:first-child{border-left:0}.mi3{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--fill)}.mem3 h3{margin:14px 0 0;font-weight:700;font-size:19px;letter-spacing:-.01em}.mem3 p{margin:5px 0 0;color:#444b55;font-size:16px;line-height:1.5}
+@media (max-width:1100px){.hero{padding-top:28px}}
+@media (max-width:980px){.lab-build{grid-template-columns:1fr}.lab-src{border-right:0}}
+@media (max-width:680px){.hero{padding:22px 0 40px}.lst b{font-size:17px}.cstrip{gap:12px;padding:12px}.cs-a{font-size:0;gap:0}.cs-r .cp:nth-child(n+3){display:none}.mem3{grid-template-columns:1fr}.mem3>div{border-left:0;border-top:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:42px 1fr;column-gap:14px}.mem3>div:first-child{border-top:0}.mi3{grid-row:1/3}.mem3 h3{margin:0;font-size:18px}.mem3 p{margin:2px 0 0}}
 </style>
 </head>
 <body>
@@ -601,7 +616,7 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 <div class="wrap">
 <header class="hdr">
 <span style="font-weight: 900; font-size: 26px; letter-spacing: -0.02em">kalamar<span style="color: #e8467c">.</span></span>
-<nav class="nav" aria-label="Головне меню"><a href="#hero-demo">Як це працює</a><a href="#types">Вправи</a><a href="#lesson">Заняття</a><a href="#faq">Питання</a><a href="pricing/">Тарифи</a><a class="btn" href="#upload">Оживити підручник</a></nav>
+<nav class="nav" aria-label="Головне меню"><a href="#hero-demo">Як це працює</a><a href="#types">Вправи</a><a href="#lesson">Свій курс</a><a href="#faq">Питання</a><a href="pricing/">Тарифи</a><a class="btn" href="#upload">Оживити підручник</a></nav>
 </header>
 
 <main>
@@ -611,7 +626,7 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 
 <h1 class="h1">Не передруковуйте вправи. <span style="background: linear-gradient(transparent 60%, #ffe14d 60%, #ffe14d 92%, transparent 92%); padding: 0 4px">Оживіть сторінку.</span></h1>
 <p class="who-for">Для репетиторів і викладачів мов</p>
-<p class="sub"><b>Підручник, який заповнюють просто на екрані.</b> Завантажте PDF, і на сторінках з'являться поля, галочки та стрілки. На уроці учень відповідає, ви вписуєте, і він бачить це одразу.</p>
+<p class="sub"><b>Підручник, який заповнюють просто на екрані.</b> Завантажте PDF, і на сторінках з'являться поля, галочки та стрілки. А зі сторінок різних підручників, посилань і завдань <b>зберіть свій курс.</b></p>
 <div id="upload" class="zone hz" data-zone>
  <div class="z-idle">
   <div class="hz-row"><label class="btn hz-btn">Оживити підручник<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label></div>
@@ -664,9 +679,10 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 </div>
 </div>
 <div class="sbar"><span class="sstat" data-status>Завантажуємо сторінку…</span><span class="sprog"><b aria-live="polite" data-done>Заповнено 0 з 9</b><span class="strack"><i data-trk></i></span></span></div>
-<div class="ssteps" data-steps>
+<div class="ssteps" data-steps hidden>
 <button type="button" data-t="0" aria-current="step"><b>1</b>Завантажили</button><span aria-hidden="true">·</span><button type="button" data-t="1.4"><b>2</b>Знайшли вправи</button><span aria-hidden="true">·</span><button type="button" data-t="3.3"><b>3</b>Ведете заняття</button>
 </div>
+<a class="cstrip" href="#lesson"><span class="cs-r" aria-hidden="true"><i class="cp" style="--c:#ffe14d"><u></u><u class="f"></u><u></u></i><i class="cp" style="--c:#ffd3e0"><u></u><u class="f"></u><u></u></i><i class="cp ln"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"></path><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"></path></svg></i><i class="cp tk"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></i></span><span class="cs-t"><b>Зберіть свій курс</b><small>з будь-яких сторінок, посилань і завдань</small></span><span class="cs-a">Спробувати<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></span></a>
 <p class="shint vh" data-hint>Торкніться сторінки, щоб спробувати самому.</p>
 </div>
 <div class="after"><a href="#upload" class="k-link">Спробувати зі своїм підручником ↑</a></div>
@@ -720,17 +736,17 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 
 <!-- 5. COURSE AND LESSON -->
 <section id="lesson">
-<h2 class="h2">Зі сторінок - <span class="mkr">готове заняття</span></h2>
-<p class="lead">Ведіть урок просто за книгою або зберіть свій курс: сторінки з різних підручників, посилання і завдання. Спробуйте скласти урок.</p>
+<h2 class="h2">Зберіть <span class="mkr">свій курс</span></h2>
+<p class="lead">Сторінки з різних підручників, відео і ваші завдання стають одним уроком. Готовий курс можна вести з кожним учнем і класом.</p>
 <div class="lab" data-lab>
  <div class="lab-build" data-build>
   <div class="lab-src">
-   <div class="lab-h">Матеріали</div>
+   <div class="lst"><i>1</i><b>Додайте матеріали в урок</b></div>
    <div class="src" data-src></div>
   </div>
   <div class="lab-plan">
-   <div class="lab-top"><div><div class="lab-h">А1 за 3 місяці</div><div class="lab-t">Урок 3. Одяг і кольори</div></div></div>
-   <div class="zone-l"><div class="zone-h"><b>На уроці</b><span data-left></span></div><ol class="plan" data-plan aria-live="polite"></ol></div>
+   <div class="lst"><i>2</i><b>Ваш урок</b></div>
+   <div class="zone-l"><div class="zone-h"><b>Урок 3. Одяг і кольори</b><span data-left></span></div><ol class="plan" data-plan aria-live="polite"></ol></div>
    <div class="lab-go"><button type="button" class="btn" data-start>Почати заняття</button></div>
   </div>
  </div>
@@ -748,10 +764,7 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 <div class="bento">
  <div class="bt wide reveal"><div class="bt-x"><h3>Хто, що і де зупинився</h3><p>Учні й класи в одному списку. Натискаєте "Продовжити" і ви знову на тій самій сторінці.</p></div>
   <div class="home" aria-hidden="true"><span class="home-q"><span class="home-sq"><svg viewBox="0 0 200 172" width="104" height="89" aria-hidden="true"><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M48 140C44 86 58 26 100 8C142 26 156 86 152 140Z" fill="#ff8fb1"/><path d="M48 140C44 86 58 26 100 8C142 26 156 86 152 140" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="80" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="76" cy="114" r="8.5" fill="#111"/><circle cx="78.5" cy="111" r="2.5" fill="#fff"/><ellipse cx="120" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="116" cy="114" r="8.5" fill="#111"/><circle cx="118.5" cy="111" r="2.5" fill="#fff"/><path d="M91 131Q100 138 109 131" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke="#111" stroke-width="23" stroke-linecap="round" stroke-linejoin="round"><path d="M24 143V157"/><path d="M176 143V157"/></g><g fill="none" stroke="#ff8fb1" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path d="M24 143V157"/><path d="M176 143V157"/></g></svg></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="M16 16l5 5"></path></svg>Знайти учня або клас</span><div class="hlist"><div class="hr on"><span class="av"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M11 18V9l6 4h6l6-4v9c1 7-3 12-9 12s-10-5-9-12z" fill="#fff"/><path d="M16 20v.5M24 20v.5M18.500 24.500l1.500 1 1.500-1"/></svg></span><span><b>Ваня</b><small>Учень</small></span><span class="hw2"><b>А1 за 3 місяці</b><small>Курс</small></span><span class="hp">Урок 3, сторінка 16</span><i class="kbtn">Продовжити</i></div><div class="hr "><span class="av cls"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.6-4 3-6 6.500-6s5.900 2 6.500 6"></path><path d="M16 4.800a3.500 3.500 0 0 1 0 6.400"></path><path d="M18 14.500c2 .8 3.200 2.700 3.500 5.500"></path></svg></span><span><b>5А</b><small>Клас, 12 учнів</small></span><span class="hw2"><b>Англійська А1</b><small>Книга</small></span><span class="hp">Сторінка 55</span><i class="kbtn">Продовжити</i></div><div class="hr "><span class="av"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M15 17C11 9 13 5 15 5s4 5 4 11h2c0-6 2-11 4-11s4 4 0 12c4 2 5 5 5 8 0 5-5 8-10 8s-10-3-10-8c0-3 1-6 5-8z" fill="#fff"/><path d="M16 23v.5M24 23v.5M18.500 27l1.500 1 1.500-1"/></svg></span><span><b>Марія</b><small>Учень</small></span><span class="hw2"><b>Розмовна А2</b><small>Курс</small></span><span class="hp">Урок 1, сторінка 6</span><i class="kbtn">Продовжити</i></div></div></div></div>
- <div class="bt reveal"><div class="bt-v" aria-hidden="true"><div class="win"><b class="win-t">Минулого разу не встигли</b><small>Ваня · Урок 2. Моя сім'я</small><div class="win-r"><span class="th"></span>Сторінка 14</div><div class="win-r"><span class="th l"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"></path><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"></path></svg></span>Пісня для розминки</div><div class="win-b"><i class="kbtn">Спершу доробити</i><i class="kbtn y">Почати урок 3</i></div></div></div><h3>Не встигли? Нагадає</h3><p>Закінчили раніше - перед наступним заняттям побачите, що лишилося.</p></div>
- <div class="bt reveal d1"><div class="bt-v" aria-hidden="true"><div class="win"><b class="win-t">Надіслати домашнє</b><div class="win-m">Домашнє. Урок 3<br>Англійська А1, сторінка 17<br>Вивчити: a scarf, to wear</div><div class="win-b w3"><i class="kbtn">Telegram</i><i class="kbtn">WhatsApp</i><i class="kbtn">Пошта</i></div></div></div><h3>Домашнє в месенджер</h3><p>Telegram, WhatsApp чи пошта відкриються з готовим текстом. Вам лишиться обрати, кому.</p></div>
- <div class="bt reveal"><div class="bt-v" aria-hidden="true"><div class="win"><small>Сьогодні · Урок 3. Одяг і кольори</small><div class="w">a scarf <span>- шарф</span></div><div class="w">to wear <span>- носити</span></div><div class="w">a coat <span>- пальто</span></div></div></div><h3>Словник учня</h3><p>Нові слова записуєте під час заняття. Вони лишаються в учня, розкладені за уроками.</p></div>
- <div class="bt reveal d1"><div class="bt-v" aria-hidden="true"><div class="win draw"><div>I am wearing a <u>red</u> coat.</div><svg class="mk" viewBox="0 0 200 40" preserveAspectRatio="none"><path d="M6 26C40 8 90 34 194 14" fill="none" stroke="#e8467c" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg><em>What about you?</em><div class="tl"><span class="on"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l8-10 4 4-9 8z"></path><path d="M9 14l3 2-3 4H4z"></path></svg>Малювати</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V5h14v2"></path><path d="M12 5v14"></path><path d="M9.500 19h5"></path></svg>Текст</span></div></div></div><h3>Пишіть просто на сторінці</h3><p>Підкресліть, намалюйте чи допишіть будь-де. У кожного учня й класу своє.</p></div>
+ <div class="mem3"><div><span class="mi3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path><path d="M8 5L4 9l4 4"></path></svg></span><h3>Що не встигли</h3><p>Нагадає перед наступним заняттям.</p></div><div><span class="mi3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v10l-6 6H4z"></path><path d="M14 20v-6h6"></path></svg></span><h3>Нові слова</h3><p>Словник кожного учня, розкладений за уроками.</p></div><div><span class="mi3"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"></path><path d="M20 4l-9 9"></path><path d="M18 14v6H4V6h6"></path></svg></span><h3>Домашнє</h3><p>Готовий текст для Telegram, WhatsApp чи пошти.</p></div></div>
 </div>
 </section>
 <!-- 6. HONEST -->
@@ -783,17 +796,11 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 <h2 class="h2">Питання</h2>
 <div class="faqw"><div class="faq">
 <details class="surface"><summary>Чи можна завантажувати свій підручник?</summary><p>Так, якщо ви маєте право використовувати його для навчання, наприклад як власник ліцензії або в межах, які дозволяє закон для освіти. Файл лишається у вашому кабінеті, ми не поширюємо підручники. Докладніше в <a href="terms/">умовах</a>.</p></details>
-<details class="surface"><summary>Хто заповнює сторінку?</summary><p>Ви. Учень відповідає, а ви вписуєте відповідь: на екрані в класі або через показ екрана онлайн. Кабінет учневі не потрібен.</p></details>
-<details class="surface"><summary>Які підручники підходять?</summary><p>Друковані підручники у PDF з чіткими вправами. Найкраще працює з курсами для початківців.</p></details>
-<details class="surface"><summary>Як Каламар знаходить вправи?</summary><p>Розпізнавання робить модель штучного інтелекту. Вона може помилитися, тому перегляньте сторінку перед уроком. Якщо поле стало не туди, його можна виправити.</p></details>
-<details class="surface"><summary>Де зберігаються мої сторінки?</summary><p>У вашому кабінеті, тільки для вас. Ми не надаємо й не поширюємо підручники.</p></details>
-<details class="surface"><summary>Каламар перевіряє відповіді?</summary><p>Ні. Він зберігає відповіді кожного учня чи класу, а правильність перевіряєте ви.</p></details>
+<details class="surface"><summary>Які підручники й мови підходять?</summary><p>Друковані підручники у PDF з чіткими вправами, найкраще - курси для початківців. Мови: англійська, польська, французька, іспанська.</p></details>
+<details class="surface"><summary>Скільки чекати і чи бувають помилки?</summary><p>Одна сторінка - зазвичай 1-2 хвилини, увесь підручник довше, тож завантажте його заздалегідь. Вправи знаходить модель штучного інтелекту, вона може помилитися. Якщо поле стало не туди, його можна виправити.</p></details>
+<details class="surface"><summary>Чи потрібен учневі кабінет?</summary><p>Ні. Учень відповідає, а ви вписуєте: на екрані в класі або через показ екрана онлайн. Вам потрібен лише браузер на ноутбуці чи планшеті. Правильність відповідей перевіряєте ви.</p></details>
 <details class="surface"><summary>Можна поєднати кілька підручників?</summary><p>Так. У курс можна додати сторінки з будь-яких ваших підручників, а ще посилання і власні завдання.</p></details>
-<details class="surface"><summary>Ми вже на середині підручника. Як почати?</summary><p>Оберіть сторінку, з якої починаєте. Далі Каламар сам пам'ятає, де ви зупинилися.</p></details>
 <details class="surface"><summary>Скільки це коштує?</summary><p>Половина першого підручника безкоштовна після реєстрації. Далі тариф: від $4,17 на місяць при оплаті за рік або $6 щомісяця. <a href="pricing/">Подивитися тарифи</a>.</p></details>
-<details class="surface"><summary>Які мови?</summary><p>Англійська, польська, французька, іспанська.</p></details>
-<details class="surface"><summary>Скільки чекати?</summary><p>Одна сторінка - зазвичай 1-2 хвилини. Увесь підручник готується довше, тож завантажте його заздалегідь.</p></details>
-<details class="surface"><summary>На чому це працює?</summary><p>У браузері на ноутбуці або планшеті.</p></details>
 </div><div class="faq-sq"><span class="sqv " style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 146" width="190" aria-hidden="true"><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 8C142 26 156 86 152 140L48 140C44 86 58 26 100 8Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><ellipse cx="80" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="88" cy="106" r="8.5" fill="#111"/><circle cx="90.5" cy="103" r="2.5" fill="#fff"/><ellipse cx="120" cy="106" rx="17" ry="19" fill="#fff" stroke="#111" stroke-width="3.5"/><circle cx="128" cy="106" r="8.5" fill="#111"/><circle cx="130.5" cy="103" r="2.5" fill="#fff"/><path d="M64 80Q76 72 90 78M110 74Q124 64 138 72" fill="none" stroke="#111" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M92 133Q97 129 101 132T110 131" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sayq">Хм, гарне питання</span></div></div>
 </section>
 
@@ -1133,12 +1140,12 @@ const APP_URL = 'login/';
       c: () => '<div class="rp link"><span class="play"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span><h4>Пісня для розминки</h4><p>Відео відкривається просто в занятті, учень бачить його на вашому екрані.</p></div>',
       d: () => '<div class="rp task"><h4>Діалог у парах</h4><p>Розкажіть одне одному, що на вас сьогодні: колір, річ, чи нова вона.</p></div>',
     };
-    let plan = ['a', 'c'], cur = 0, last = null, seen = new Set(); const ans = {};
+    let plan = ['a'], cur = 0, last = null, seen = new Set(); const ans = {};
     const bd = $('[data-build]', lab), run = $('[data-run]', lab), fin = $('[data-fin]', lab);
     const word = (n) => (n === 1 ? 'матеріал' : n > 1 && n < 5 ? 'матеріали' : 'матеріалів');
     function build() {
-      $('[data-src]', lab).innerHTML = M.map((m) => '<button type="button" class="sc" data-add="' + m.id + '"' + (plan.includes(m.id) ? ' disabled' : '') + '>' + m.v + '<span><b>' + m.t + '</b><small>' + (plan.includes(m.id) ? 'уже в уроці' : m.s) + '</small></span></button>').join('');
-      $('[data-plan]', lab).innerHTML = plan.map((id, i) => '<li class="' + (id === last ? 'in' : '') + '"><span class="mt">' + by(id).v + '</span><span><b>' + by(id).t + '</b><small>' + by(id).s + '</small></span><button type="button" class="rm" data-rm="' + id + '" aria-label="Прибрати: ' + by(id).t + '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg></button></li>').join('') + (plan.length < M.length ? '<li class="ph">' + (plan.length ? 'Натисніть на матеріал, щоб додати' : '<span class="esq"><svg viewBox="0 0 140 116" width="112" height="93" aria-hidden="true"><g transform="rotate(-8 46 56)"><rect x="18" y="14" width="58" height="78" rx="4" fill="#fff" stroke="#111" stroke-width="4"/><rect x="22" y="18" width="50" height="14" fill="#dfe7fb"/><path d="M28 44H64M28 56H56M28 68H62" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/></g><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g></svg></span>Урок ще порожній. Додайте сторінку, посилання чи завдання') + '</li>' : '');
+      $('[data-src]', lab).innerHTML = M.map((m) => '<button type="button" class="sc" data-add="' + m.id + '"' + (plan.includes(m.id) ? ' disabled' : ' draggable="true"') + '><span class="mt">' + m.v + '</span><span><b>' + m.t + '</b><small>' + m.s + '</small></span><span class="add">' + (plan.includes(m.id) ? 'В уроці' : '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Додати') + '</span></button>').join('');
+      $('[data-plan]', lab).innerHTML = plan.map((id, i) => '<li class="' + (id === last ? 'in' : '') + '"><span class="mt">' + by(id).v + '</span><span><b>' + by(id).t + '</b><small>' + by(id).s + '</small></span><button type="button" class="rm" data-rm="' + id + '" aria-label="Прибрати: ' + by(id).t + '"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M6 7l1 13h10l1-13"></path><path d="M10 11v5M14 11v5"></path></svg></button></li>').join('') + (plan.length < M.length ? '<li class="ph">' + (plan.length ? '<span class="t-desk">Натисніть "Додати" або перетягніть сюди</span><span class="t-touch">Натисніть "Додати" біля матеріалу</span>' : '<span class="esq"><svg viewBox="0 0 140 116" width="112" height="93" aria-hidden="true"><g transform="rotate(-8 46 56)"><rect x="18" y="14" width="58" height="78" rx="4" fill="#fff" stroke="#111" stroke-width="4"/><rect x="22" y="18" width="50" height="14" fill="#dfe7fb"/><path d="M28 44H64M28 56H56M28 68H62" stroke="#9aa3ad" stroke-width="4" stroke-linecap="round"/></g><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M150 100C124 108 104 98 92 82C82 68 66 66 62 78"/></g></svg></span>Урок ще порожній. Додайте перший матеріал') + '</li>' : '');
       $('[data-start]', lab).disabled = !plan.length; $('[data-left]', lab).textContent = plan.length ? plan.length + ' ' + word(plan.length) : ''; last = null;
     }
     function show(w) { bd.hidden = w !== 'b'; run.hidden = w !== 'r'; fin.hidden = w !== 'f'; }
@@ -1153,15 +1160,21 @@ const APP_URL = 'login/';
     function finish() { const n = plan.filter((p) => !seen.has(p)).length; $('[data-miss]', lab).textContent = n ? 'Не встигли ' + n + ', нагадаємо наступного разу' : 'Усе зроблено'; show('f'); }
     lab.addEventListener('click', (e) => {
       const q = (s) => e.target.closest(s); let b;
-      if ((b = q('[data-add]'))) { last = b.dataset.add; plan.push(last); build(); const n = $('.sc:not(:disabled)', lab); (n || $('[data-start]', lab)).focus({ preventScroll: true }); }
+      if ((b = q('[data-add]'))) { put(b.dataset.add); const n = $('.sc:not(:disabled)', lab); (n || $('[data-start]', lab)).focus({ preventScroll: true }); }
       else if ((b = q('[data-rm]'))) { plan = plan.filter((x) => x !== b.dataset.rm); build(); }
       else if (q('[data-start]')) { cur = 0; seen = new Set(); show('r'); step(); }
       else if (q('[data-back]')) show('b');
       else if (q('[data-prev]')) { cur--; step(); }
       else if (q('[data-next]')) { if (cur < plan.length - 1) { cur++; step(); } else finish(); }
       else if (q('[data-end]')) finish();
-      else if (q('[data-again]')) { plan = ['a', 'c']; build(); show('b'); }
+      else if (q('[data-again]')) { plan = ['a']; build(); show('b'); }
     });
+    const put = (id) => { if (id && by(id) && !plan.includes(id)) { last = id; plan.push(id); build(); } };
+    const zone = $('.zone-l', lab);
+    lab.addEventListener('dragstart', (e) => { const b = e.target.closest('[data-add]'); if (!b) return; e.dataTransfer.setData('text/plain', b.dataset.add); e.dataTransfer.effectAllowed = 'copy'; zone.classList.add('over'); });
+    lab.addEventListener('dragend', () => zone.classList.remove('over'));
+    zone.addEventListener('dragover', (e) => { if (zone.classList.contains('over')) e.preventDefault(); });
+    zone.addEventListener('drop', (e) => { e.preventDefault(); zone.classList.remove('over'); put(e.dataTransfer.getData('text/plain')); });
     build();
   })();
 
