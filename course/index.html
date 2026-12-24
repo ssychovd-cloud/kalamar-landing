@@ -625,6 +625,14 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 .cv-s{display:grid;gap:8px}.cv-i{display:flex;align-items:center;gap:10px;background:var(--stage);border-radius:12px;padding:8px 10px;font-size:14.5px;line-height:1.25}.cv-i b{display:block;font-weight:500}.cv-i small{display:block;color:var(--muted);font-size:13px;margin-top:1px}.cv-t{flex:none;width:36px;height:36px;border-radius:9px;display:grid;place-items:center;background:var(--pink)}.cv-t.b{background:var(--pen-soft);color:var(--pen)}.cv-t.g{background:var(--green)}
 .live2{padding:0}.live2 .hero-l{flex:1 1 300px}.live2 .hero-r{flex:2 1 520px;padding-top:50px}
 @media (max-width:680px){.hero-r.cv{flex:1 1 100%;padding:18px 14px}.cv-sq{right:24px}.cv-sq svg{width:84px}.cv-g{grid-template-columns:1fr;padding:0 12px}.cv-l{padding:11px 12px;gap:10px}.cv-l b{font-size:16px}.live2 .hero-l,.live2 .hero-r{flex:1 1 100%}}
+.zoomp-v.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;padding-bottom:34px}
+.duo .zw{position:relative;width:auto;min-width:0;margin:0}.duo .zw-l{white-space:nowrap}
+.zw-p{font-size:13px;color:#5a626d}.zc.old{background:#444b55}
+.stray{position:absolute;font:700 26px/1 Caveat,cursive;color:#c22a55}
+@media(max-width:1100px){.zoomp:has(.duo){grid-template-columns:1fr}}
+@media(max-width:520px){.zoomp-v.duo{grid-template-columns:1fr;padding-bottom:22px}}
+.pil div{margin-top:8px;background:var(--stage);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.duo .pil{padding:44px 14px 16px}
+.pil i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#111;color:#fff;font:700 12px/1 Rubik,sans-serif;margin-right:8px}
 </style>
 </head>
 <body>
@@ -669,6 +677,24 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 
 <!-- 2. FACTS -->
 <section class="facts" aria-label="Каламар у цифрах"><div><b>5</b><span>видів вправ Каламар знаходить на сторінці</span></div><div><b>1-2 хв</b><span>зазвичай готується весь підручник</span></div><div><b>4</b><span>мови: англійська, польська, французька, іспанська</span></div><div><b>50%</b><span>сторінок першого підручника безкоштовно</span></div></section>
+
+<!-- 3. PAIN -->
+<section>
+<h2 class="h2">Знайомо?</h2>
+<div class="zoomp reveal">
+ <div class="zoomp-t"><div class="when">вечір перед уроком</div><p class="big">2 підручники, відео і завдання в чаті. 5&nbsp;вкладок ще до початку уроку.</p>
+ <div class="ans"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> усе стоїть в 1 уроці по порядку, а ви лише натискаєте "Далі".</span></div></div>
+ <div class="zoomp-v duo" aria-hidden="true">
+  <div class="zw pil"><span class="zc old">зараз</span><div>підручник-1.pdf</div><div>підручник-2.pdf</div><div>відео</div><div>чат з учнем</div><div>нотатки</div></div>
+  <div class="zw pil"><span class="zc">Каламар</span><div><i>1</i>Сторінка 16</div><div><i>2</i>Сторінка 10</div><div><i>3</i>Пісня</div><div><i>4</i>Діалог у парах</div></div>
+ </div>
+</div>
+<div class="cards3">
+<div class="surface pain reveal lil"><div class="when">понеділок, 18:10</div><p>Новий учень, той самий рівень. І&nbsp;ви знову шукаєте ті самі матеріали.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> курс складаєте 1 раз і ведете з кожним учнем і класом.</span></div></div>
+<div class="surface pain reveal d1 sky"><div class="when">вівторок, 8:30</div><p>Гортаєте PDF у Zoom, а позначки з минулої сторінки лишаються на екрані.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відповідь стоїть у своєму полі й зберігається разом зі сторінкою.</span></div></div>
+<div class="surface pain reveal d2 blush"><div class="when">середа, 17:00</div><p>"На якій сторінці ми зупинилися?" - питає учень. Ви теж не пам'ятаєте.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відкриваєте учня, натискаєте "Продовжити" і ведете далі з того ж місця.</span></div></div>
+</div>
+</section>
 
 <!-- 5. COURSE AND LESSON -->
 <section id="lesson">
@@ -764,24 +790,6 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 </div>
 </section>
 
-<!-- 3. PAIN -->
-<section>
-<h2 class="h2">Знайомо?</h2>
-<div class="zoomp reveal">
- <div class="zoomp-t"><div class="when">урок онлайн</div><p class="big">Ви показуєте PDF у Zoom, а учень просто дивиться.</p>
- <div class="ans"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> сторінка заповнюється в учня на очах. Він відповідає, ви вписуєте, перетягуєте слова і з'єднуєте пари.</span></div></div>
- <div class="zoomp-v" aria-hidden="true">
-  <div class="zw"><span class="zc">показ екрана</span><div class="zw-l">1 &nbsp;She <span class="zf">is</span> from Porto.</div><div class="zw-l">2 &nbsp;They <span class="zf">are</span> my friends.</div><div class="zw-l">3 &nbsp;I <span class="zf e"></span> a student.</div></div>
-  <div class="zsay">Three: I am!</div><span class="zface">В</span>
- </div>
-</div>
-<div class="cards3">
-<div class="surface pain reveal lil"><div class="when">понеділок, 18:10</div><p>Пишете поверх PDF, гортаєте сторінку, а позначки лишаються на місці.</p><div class="ans reveal d2"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відповідь стоїть у своєму полі й зберігається разом зі сторінкою.</span></div></div>
-<div class="surface pain reveal d1 sky"><div class="when">вівторок, 8:30</div><p>2 підручники, відео і завдання в чаті. 5 вкладок ще до початку уроку.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> усе стоїть в 1 уроці по порядку, а ви лише натискаєте "Далі".</span></div></div>
-<div class="surface pain reveal d2 blush"><div class="when">середа, 17:00</div><p>"На якій сторінці ми зупинилися?" - питає учень. Ви теж не пам'ятаєте.</p><div class="ans reveal d3"><span aria-hidden="true">→</span><span><b style="font-weight:500">З Каламаром:</b> відкриваєте учня, натискаєте "Продовжити" і ведете далі з того ж місця.</span></div></div>
-</div>
-</section>
-
 <!-- 5b. WHAT IT REMEMBERS -->
 <section>
 <h2 class="h2">Каламар пам'ятає все за вас</h2>
@@ -832,7 +840,7 @@ h1.h1{font-weight:900}h2.h2{font-weight:700;letter-spacing:-.02em;line-height:1.
 <section class="final" id="final">
 <span class="m-final"><span class="sqv a-sq" style="" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-22 0 244 240" width="210" aria-hidden="true"><g fill="none" stroke="#111" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><g fill="none" stroke="#ff8fb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M66 134C24 164 -8 136 0 94"/><path d="M82 136C76 174 88 194 78 222"/><path d="M116 136C122 174 110 196 122 222"/><path d="M134 134C176 164 208 136 200 94"/></g><path d="M52 58L22 46L48 98ZM148 58L178 46L152 98Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M100 8C142 26 156 86 152 140L48 140C44 86 58 26 100 8Z" fill="#ff8fb1" stroke="#111" stroke-width="5" stroke-linejoin="round"/><path d="M64 111Q79 90 94 111M106 111Q121 90 136 111" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M86 121H114Q112 136 100 136Q88 136 86 121Z" fill="#7a1f3d" stroke="#111" stroke-width="3.5" stroke-linejoin="round"/></svg></span></span>
 <h2 class="h2" style="max-width:760px">Оживіть 50% підручника безкоштовно.</h2>
-<p class="muted" style="margin:16px 0 0;max-width:560px;font-size:19px;line-height:1.5">Візьміть підручник, з яким працюєте зараз, і подивіться, як він оживе.</p>
+<p class="muted" style="margin:16px 0 0;max-width:560px;font-size:19px;line-height:1.5">Візьміть підручник, з яким працюєте зараз, і додайте його сторінки у свій перший курс.</p>
 <div class="zone hz" data-zone>
  <div class="z-idle">
   <div class="hz-row"><label class="btn hz-btn">Оживити підручник<input class="vh" type="file" accept="application/pdf,.pdf" data-file></label></div>
